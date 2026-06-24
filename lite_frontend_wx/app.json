@@ -1,0 +1,53 @@
+{
+  "pages": [
+    "pages/map/index",
+    "pages/shop/list/index",
+    "pages/shop/detail/index",
+    "pages/shop/addOrEdit/index",
+    "pages/shop/orderList/index",
+    "pages/room/addOrEdit/index",
+    "pages/room/detail/index",
+    "pages/personalCenter/login/index",
+    "pages/personalCenter/index/index",
+    "pages/personalCenter/favoriteStore/index",
+    "pages/personalCenter/agreement/privacy-policy",
+    "pages/personalCenter/agreement/user-agreement",
+    "pages/personalCenter/agreement/merchant-compliance",
+    "pages/personalCenter/becomeMerchant/index",
+    "pages/personalCenter/complaint/index",
+    "pages/order/list/index",
+    "pages/order/detail/index",
+    "pages/employee/addOrEdit/index",
+    "pages/employee/list/index",
+    "pages/clean/list/index",
+    "pages/clean/detail/index",
+    "pages/clean/history/index",
+    "pages/role/list/index",
+    "pages/role/addOrEdit/index",
+    "pages/admin/index/index",
+    "pages/admin/audit/index",
+    "pages/admin/complaint/index",
+    "pages/admin/merchant/index",
+    "pages/admin/user/index",
+    "pages/admin/shop/index",
+    "pages/admin/order/index",
+    "pages/admin/settings/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "Weixin",
+    "navigationBarTextStyle": "black"
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseLocation"
+  ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于小程序位置接口的效果展示"
+    }
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

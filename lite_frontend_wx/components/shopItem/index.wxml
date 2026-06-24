@@ -1,0 +1,20 @@
+<view class="shopItem  {{item.backgroundImage && 'hasBg'}}"  bindtap="handleClick" data-name="详情"
+  style="border-radius: {{noRadius ? 0 : '30rpx'}}"
+>
+		<image class="bg" mode="aspectFill" wx:if="{{item.backgroundImage}}" src="{{item.backgroundImage}}" />
+		<view class="bgFilter"></view>
+		<view class="content">
+				<view class="left">
+						<view class="shop-header">
+							<view class="shopName">店名：{{item.shopName}}</view>
+							<!-- <view class="manager-tag" wx:if="{{item.isMerchantAsManager}}">商家店长</view> -->
+						</view>
+						<view class="adress">地址：{{item.address}}</view>
+						<view class="describe" wx:if="{{item.describe}}">{{item.describe}}</view>
+				</view>
+				<view class="right" catchtap="handleClick" data-name="导航" wx:if="{{item.distance}}">
+						<image mode="aspectFit" src="../../assests//images/导航.png" />
+						<view class="km">{{item.distance}} km</view>
+				</view>
+		</view>
+</view>

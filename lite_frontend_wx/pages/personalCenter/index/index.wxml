@@ -1,0 +1,127 @@
+<navbar title="" background="transparent" theme="light" color="#1E293B" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+<view class="page-container">
+  <!-- 1. 液态流体背景氛围 (Atmosphere Background) -->
+  <view class="bg-atmosphere">
+    <view class="blob blob-1"></view>
+    <view class="blob blob-2"></view>
+    <view class="blob blob-3"></view>
+  </view>
+  
+  <!-- 2. 用户核心玻璃面板 (User Glass Panel) -->
+  <view class="content-wrapper" style="padding-top: {{navHeight + 20}}px;">
+    <view class="profile-glass-card">
+      <view class="profile-main">
+        <view class="avatar-wrap" bindtap="handleClick" data-name="登录">
+          <button wx:if="{{infoData.userId}}" class="avatar-trigger" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+            <image mode="aspectFill" src="{{infoData.avatarUrl || infoData.info.avatarUrl || image}}" class="avatar-img" />
+            <view class="edit-badge">
+              <van-icon name="edit" size="10px" color="#FFF" />
+            </view>
+          </button>
+          <view wx:else class="avatar-trigger">
+            <image mode="aspectFill" src="{{image}}" class="avatar-img" />
+          </view>
+        </view>
+        
+        <view class="user-meta" bindtap="handleClick" data-name="登录">
+          <view class="name-row">
+            <text class="user-nickname">{{infoData.nickName || infoData.username || infoData.info.nickName || '立即登录'}}</text>
+            <view class="identity-group" wx:if="{{infoData.userId && identityTags.length > 0}}">
+              <block wx:for="{{identityTags}}" wx:key="index">
+                <text class="id-badge {{item.class}}" style="{{item.style}}">{{item.name}}</text>
+              </block>
+            </view>
+          </view>
+          <view class="no-row" wx:if="{{infoData.userId}}" bindtap="copyToClipboard" data-text="{{infoData.userNo || infoData.userId}}">
+            <text class="no-label">ID:</text>
+            <text class="no-val">{{infoData.userNo || '--'}}</text>
+            <van-icon name="records" size="12px" color="#94A3B8" custom-style="margin-left:8rpx" />
+          </view>
+          <view class="no-row" wx:else>点击开启智能空间体验</view>
+        </view>
+      </view>
+
+      <!-- 数据统计区 (Minimal Stats) -->
+      <view class="stats-grid">
+        <view class="stat-box" bindtap="handleClick" data-name="收藏店铺">
+          <text class="stat-num">{{statisticsData.favoriteTotal || 0}}</text>
+          <text class="stat-desc">收藏店铺</text>
+        </view>
+        <view class="stat-line"></view>
+        <view class="stat-box" bindtap="handleClick" data-name="我的订单">
+          <text class="stat-num">{{statisticsData.orderTotal || 0}}</text>
+          <text class="stat-desc">我的订单</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 3. 功能服务网格 (Service Grid - Business) -->
+    <view class="service-section" wx:if="{{filteredBusinessServices.length > 0}}">
+      <view class="section-headline">
+        <text class="title-main">智能服务</text>
+        <text class="title-sub">Smart Services</text>
+      </view>
+      
+      <view class="service-grid">
+        <view class="grid-item" 
+              wx:for="{{filteredBusinessServices}}" 
+              wx:key="index" 
+              bindtap="handleClick" 
+              data-name="{{item.action || 'cardGroupBox'}}" 
+              data-item="{{item}}">
+          <view class="grid-icon-wrap" style="background: {{item.color || 'linear-gradient(135deg, #0A84FF, #2E9BFF)'}}">
+            <image src="{{item.image}}" class="grid-img" />
+          </view>
+          <view class="grid-info">
+            <view class="grid-title-row">
+              <text class="grid-title">{{item.name}}</text>
+              <view class="grid-status-dot" wx:if="{{item.statusText}}"></view>
+            </view>
+            <text class="grid-desc" wx:if="{{item.desc}}">{{item.desc}}</text>
+          </view>
+          <view class="grid-tag" wx:if="{{item.statusText}}">
+            <text class="tag-text">{{item.statusText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 4. 辅助服务 (Support & Legal) -->
+    <view class="service-section mb-extra" wx:if="{{filteredSupportServices.length > 0}}">
+      <view class="section-headline">
+        <text class="title-main">其他服务</text>
+        <text class="title-sub">Others</text>
+      </view>
+      
+      <view class="compact-list">
+        <view class="compact-item" 
+              wx:for="{{filteredSupportServices}}" 
+              wx:key="index" 
+              bindtap="handleClick" 
+              data-name="{{item.action || 'cardGroupBox'}}" 
+              data-item="{{item}}">
+          <view class="compact-left">
+            <van-icon name="shield-o" color="#94A3B8" size="18px" wx:if="{{item.name === '隐私政策'}}" />
+            <van-icon name="notes-o" color="#94A3B8" size="18px" wx:else />
+            <text class="compact-title">{{item.name}}</text>
+          </view>
+          <van-icon name="arrow" color="#CBD5E1" size="12px" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 4. 账户安全及注销 (Account Safety) -->
+    <view class="safety-area" wx:if="{{infoData.userId}}">
+      <view class="logout-plate" bindtap="handleClick" data-name="退出登录">
+        <van-icon name="exchange" color="#94A3B8" size="16px" />
+        <text class="plate-text">切换账号 / 退出登录</text>
+      </view>
+    </view>
+    
+    <!-- 5. 底部版本 (Footer) -->
+    <view class="footer-sign">
+      <text class="version-tag">STREETLINK MOBILE v1.2.5</text>
+    </view>
+  </view>
+</view>
+

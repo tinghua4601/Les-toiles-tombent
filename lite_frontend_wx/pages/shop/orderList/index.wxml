@@ -1,0 +1,186 @@
+<navbar title="店铺订单" background="transparent" theme="light" color="#333333" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+
+<view class="order-container">
+  <!-- 顶部数据面板：毛玻璃质感 -->
+  <view class="stats-panel animate-slide-up" style="margin-top: {{navHeight + 10}}px;">
+    <view class="stats-bg-shape"></view>
+    <view class="stats-content">
+      <view class="stats-item">
+        <text class="stats-label">订单总数</text>
+        <text class="stats-value">{{total}}</text>
+      </view>
+      <view class="stats-divider"></view>
+      <view class="stats-item">
+        <text class="stats-label">营业总额</text>
+        <view class="stats-amount">
+          <text class="stats-currency">￥</text>
+          <text class="stats-value">{{totalAmount}}</text>
+        </view>
+      </view>
+      <view class="stats-divider"></view>
+      <view class="stats-item">
+        <text class="stats-label">退款总额</text>
+        <view class="stats-amount refund">
+          <text class="stats-currency">￥</text>
+          <text class="stats-value">{{totalRefundAmount}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 悬浮筛选栏 -->
+  <view class="filter-sticky animate-slide-up" style="animation-delay: 0.1s;">
+    <view class="filter-main">
+      <view class="date-capsule {{ activeShortcut ? 'has-active' : '' }}" bindtap="onShowCalendar">
+        <van-icon name="calendar-o" />
+        <text>{{ dateRangeText || '日期筛选' }}</text>
+      </view>
+      <view class="status-dropdown">
+        <van-dropdown-menu active-color="#4285f4">
+          <van-dropdown-item value="{{ statusFilter }}" options="{{ statusOptions }}" bind:change="onStatusChange" />
+        </van-dropdown-menu>
+      </view>
+    </view>
+    <view class="filter-shortcuts">
+      <view class="shortcut {{ activeShortcut === 'today' ? 'active' : '' }}" bindtap="onShortcut" data-type="today">今日</view>
+      <view class="shortcut {{ activeShortcut === 'week' ? 'active' : '' }}" bindtap="onShortcut" data-type="week">本周</view>
+      <view class="shortcut {{ activeShortcut === 'month' ? 'active' : '' }}" bindtap="onShortcut" data-type="month">本月</view>
+      <view class="shortcut reset" bindtap="onReset">
+        <van-icon name="replay" />
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="order-scroll" enhanced="{{true}}" show-scrollbar="{{false}}" scroll-y="true" enable-passive="{{true}}" bindscrolltolower="show" refresher-enabled="{{true}}" bindrefresherrefresh="onRefresh" refresher-triggered="{{isRefreshing}}">
+    <!-- 订单卡片 -->
+    <view class="order-card animate-slide-up" wx:for="{{currentData}}" wx:key="id" style="animation-delay: {{index * 0.05 + 0.2}}s">
+      <view class="card-header">
+        <view class="status-badge status-{{item.orderStatus}}">
+          <view class="status-dot"></view>
+          <text wx:if="{{item.orderStatus == -1}}">待支付</text>
+          <text wx:if="{{item.orderStatus == 0}}">待开始</text>
+          <text wx:if="{{item.orderStatus == 1}}">进行中</text>
+          <text wx:if="{{item.orderStatus == 2}}">提前结束</text>
+          <text wx:if="{{item.orderStatus == 3}}">已结束</text>
+          <text wx:if="{{item.orderStatus == 4}}">已取消</text>
+          <text wx:if="{{item.orderStatus == 5}}">超时</text>
+        </view>
+        <text class="order-no">#{{item.orderNo}}</text>
+      </view>
+      
+      <view class="card-body">
+        <view class="room-info">
+          <view class="room-name">{{item.roomInfo.name}}</view>
+          <view class="room-model">{{item.roomInfo.modelNumber}}</view>
+        </view>
+        
+        <view class="user-info">
+          <view class="user-main">
+            <image class="user-avatar" src="{{item.userInfo.avatarUrl || '/assests/images/default-avatar.png'}}" mode="aspectFill" />
+            <view class="user-detail">
+              <text class="user-name">{{item.userInfo.name || item.userInfo.username || '未知用户'}}</text>
+              <text class="user-phone">{{item.userInfo.phone}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="time-block">
+          <view class="time-item">
+            <text class="time-label">预定时间段</text>
+            <text class="time-range">{{item.startTime}} - {{item.endTime}}</text>
+          </view>
+        </view>
+
+        <view class="price-block">
+          <view class="price-info">
+            <text class="duration">{{item.actualEndTotalMinutes || item.totalMinutes}} 分钟</text>
+            <view class="amount-wrap">
+              <text class="amount-symbol">￥</text>
+              <text class="amount-val">{{item.payableAmount}}</text>
+            </view>
+          </view>
+          <view class="refund-info-inline" wx:if="{{item.refundAmount > 0}}">
+            <text class="rf-label">已退款</text>
+            <text class="rf-val">￥{{item.refundAmount}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 卡片操作区 -->
+      <view class="card-footer">
+        <view class="footer-btn" bindtap="onViewDetail" data-id="{{item.id}}">查看详情</view>
+        
+        <!-- 强制退款逻辑注释：
+             1. item.transactionId: 只有已在线支付（有流水号）的订单才支持退款
+             2. !item.refundAmount || item.refundAmount < item.payableAmount: 只有未退款或未全额退款的订单才显示按钮
+        -->
+        <view wx:if="{{canRefund && item.transactionId && (!item.refundAmount || item.refundAmount < item.payableAmount)}}" class="footer-btn danger" bindtap="onShopRefund" data-id="{{item.id}}" data-amount="{{item.payableAmount}}" data-refunded="{{item.refundAmount || 0}}" data-order-no="{{item.orderNo}}">
+          强制退款
+        </view>
+        
+        <!-- 有退款权限但不满足退款条件时，显示问号提示原因 -->
+        <view wx:elif="{{canRefund}}" class="refund-tip-icon" bindtap="onShowRefundTip" data-item="{{item}}">
+          <van-icon name="question-o" color="#cbd5e1" size="36rpx" />
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{!currentData.length}}">
+      <image class="empty-img" src="/assests/images/empty.png" mode="aspectFit" />
+      <text class="empty-text">暂无相关订单</text>
+    </view>
+    
+    <view class="load-more" wx:if="{{currentData.length && isEndFlag}}">
+      <text>— 数据已全部加载 —</text>
+    </view>
+    <view class="safe-bottom"></view>
+  </scroll-view>
+
+  <!-- 退款弹窗：重新美化内部布局 -->
+  <van-dialog
+    use-slot
+    title="强制退款申请"
+    show="{{ refundDialogShow }}"
+    show-cancel-button
+    confirm-button-text="确认退款"
+    confirm-button-color="#ef4444"
+    bind:confirm="onConfirmRefund"
+    bind:close="onCloseRefundDialog"
+    custom-style="border-radius: 40rpx; overflow: hidden;"
+  >
+    <view class="refund-modal">
+      <view class="refund-header">
+        <view class="refund-order">订单号: {{ refundOrderNo }}</view>
+      </view>
+      
+      <view class="refund-stats">
+        <view class="rf-stat">
+          <text class="rf-label">订单实付</text>
+          <text class="rf-val">￥{{ refundPayableAmount }}</text>
+        </view>
+        <view class="rf-stat">
+          <text class="rf-label">已退金额</text>
+          <text class="rf-val">￥{{ refundAlreadyRefunded }}</text>
+        </view>
+      </view>
+
+      <view class="refund-input-card">
+        <view class="input-label">退款金额 (最高 ￥{{ refundMaxAmount }})</view>
+        <input class="rf-input-main" type="digit" placeholder="0.00" value="{{ refundInputAmount }}" bindinput="onRefundAmountInput" />
+        
+        <view class="input-label" style="margin-top: 30rpx;">退款原因</view>
+        <input class="rf-input-sub" placeholder="请输入退款原因 (选填)" value="{{ refundReason }}" bindinput="onRefundReasonInput" />
+      </view>
+    </view>
+  </van-dialog>
+
+  <van-calendar
+    show="{{ showCalendar }}"
+    type="range"
+    min-date="{{ minDate }}"
+    max-date="{{ maxDate }}"
+    bind:close="onCloseCalendar"
+    bind:confirm="onConfirmCalendar"
+    color="#4285f4"
+  />
+</view>

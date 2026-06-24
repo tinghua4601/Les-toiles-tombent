@@ -1,0 +1,229 @@
+.container {
+  background: #f5f5f5;
+  min-height: 100vh;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 20rpx);
+}
+
+/* 轮播图区域 */
+.swiperSection {
+  position: relative;
+  margin-bottom: 20rpx;
+}
+
+.roomSwiper {
+  width: 100%;
+  height: 400rpx;
+}
+
+.swiperImage {
+  width: 100%;
+  height: 100%;
+}
+
+.imageCount {
+  position: absolute;
+  bottom: 20rpx;
+  right: 20rpx;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  backdrop-filter: blur(10rpx);
+}
+
+/* 内容区域 */
+.dateSection, .timeSection, .slotSection, .durationSection {
+  background: white;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin: 0 20rpx 20rpx 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+
+.sectionTitle {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+/* 日期选择 */
+.dateList {
+  display: flex;
+  gap: 12rpx;
+  overflow-x: auto;
+}
+
+.dateItem {
+  flex-shrink: 0;
+  width: 100rpx;
+  height: 100rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12rpx;
+  background: #f8f9fa;
+  border: 2rpx solid transparent;
+  transition: all 0.2s;
+}
+
+.dateItem.active {
+  background: #0073f4;
+  color: white;
+  border-color: #0073f4;
+}
+
+.date {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 4rpx;
+}
+
+.day {
+  font-size: 22rpx;
+  opacity: 0.8;
+}
+
+/* 时间选择 */
+.timeBox {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.timeItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.timeLabel {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.endTime {
+  padding: 16rpx 20rpx;
+  background: #f8f9fa;
+  border-radius: 8rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: #666;
+  min-height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timeTo {
+  font-size: 24rpx;
+  color: #0073f4;
+  font-weight: 600;
+  margin-top: 32rpx;
+  padding: 0 8rpx;
+}
+
+/* 时长控制 */
+.durationSection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.duration {
+  font-size: 28rpx;
+  color: #0073f4;
+  font-weight: 600;
+}
+
+/* 确认按钮 */
+.submitBtn {
+  background: linear-gradient(135deg, #0073f4 0%, #005bb5 100%);
+  color: white;
+  text-align: center;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  margin: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 115, 244, 0.3);
+  transition: all 0.2s;
+}
+
+.submitBtn:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 8rpx rgba(0, 115, 244, 0.4);
+}
+
+.submitBtn.disabled {
+  background: #c8c8c8;
+  box-shadow: none;
+  color: rgba(255,255,255,0.7);
+  pointer-events: none;
+}
+
+/* 轮播图指示器样式 */
+.roomSwiper .wx-swiper-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  margin: 0 6rpx;
+}
+
+.roomSwiper .wx-swiper-dot-active {
+  background: #0073f4;
+  width: 32rpx;
+  border-radius: 8rpx;
+}
+
+/* 滚动条隐藏 */
+.dateList::-webkit-scrollbar {
+  display: none;
+}
+
+/* 响应式 */
+@media (max-width: 750rpx) {
+  .timeBox {
+    flex-direction: column;
+    gap: 20rpx;
+  }
+  
+  .timeTo {
+    margin-top: 0;
+    align-self: center;
+  }
+  
+  .roomSwiper {
+    height: 300rpx;
+  }
+}
+
+/* 提示信息 */
+.tipsSection {
+  background: #fffbe8;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin: 0 20rpx 20rpx 20rpx;
+  border: 2rpx solid #ffe58f;
+}
+
+.tipItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+}
+
+.tipIcon {
+  font-size: 32rpx;
+}
+
+.tipText {
+  font-size: 26rpx;
+  color: #d48806;
+  line-height: 1.5;
+  flex: 1;
+}

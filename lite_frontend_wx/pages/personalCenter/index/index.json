@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "van-icon": "@vant/weapp/icon/index",
+    "navbar": "../../../components/navbar/index"
+  },
+  "navigationBarTitleText": "我的",
+  "navigationStyle": "custom"
+}

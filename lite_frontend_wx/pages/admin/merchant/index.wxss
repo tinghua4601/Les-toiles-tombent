@@ -1,0 +1,254 @@
+.page-container {
+  min-height: 100vh;
+  background: #f8fafc;
+  position: relative;
+}
+
+/* 顶部概览 (Hero Card) */
+.hero-header-wrap {
+  padding: 32rpx;
+  background: #fff;
+}
+
+.hero-card {
+  border-radius: 40rpx;
+  padding: 50rpx 40rpx;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20rpx 40rpx rgba(13, 148, 136, 0.12);
+  background: linear-gradient(135deg, #2dd4bf 0%, #0d9488 100%);
+  color: #fff;
+}
+
+.hero-bg-shape {
+  position: absolute;
+  top: -100rpx;
+  right: -50rpx;
+  width: 300rpx;
+  height: 300rpx;
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+  border-radius: 50%;
+}
+
+.hero-label {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 600;
+  letter-spacing: 4rpx;
+  margin-bottom: 8rpx;
+}
+
+.hero-title {
+  font-size: 52rpx;
+  font-weight: 800;
+  margin-bottom: 40rpx;
+  letter-spacing: 2rpx;
+}
+
+.hero-stats {
+  display: flex;
+  align-items: center;
+}
+
+.stat-item {
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 44rpx;
+  font-weight: 800;
+  display: block;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 0 40rpx;
+}
+
+/* 粘性筛选栏 (Sticky Filter) */
+.sticky-filter-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #fff;
+  padding-top: 10rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.search-box {
+  padding: 0 24rpx;
+  padding-bottom: 10rpx;
+}
+
+.search-box .van-search {
+  padding: 10rpx 0 !important;
+}
+
+.search-box .van-search__content {
+  background: #f1f5f9 !important;
+  border-radius: 24rpx !important;
+}
+
+.search-btn {
+  color: #0d9488;
+  font-weight: 700;
+  font-size: 28rpx;
+  padding: 0 24rpx;
+}
+
+/* 列表容器 */
+.content-scroll {
+  padding: 32rpx;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.empty-text {
+  margin-top: 24rpx;
+  font-size: 28rpx;
+  color: #94a3b8;
+}
+
+/* 现代化卡片设计 (Modern Card) */
+.modern-card {
+  background: #fff;
+  border-radius: 32rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.02);
+  border: 1rpx solid rgba(241, 245, 249, 0.8);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.order-badge {
+  background: #0d9488;
+  color: #fff;
+  font-size: 18rpx;
+  font-weight: 800;
+  padding: 4rpx 10rpx;
+  border-radius: 8rpx;
+  margin-right: 16rpx;
+}
+
+.order-no {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1e293b;
+  flex: 1;
+}
+
+.status-tag {
+  font-size: 22rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 12rpx;
+  font-weight: 600;
+}
+
+.tag-success { background: #f0fdf4; color: #16a34a; }
+.tag-gray { background: #f8fafc; color: #64748b; }
+
+.card-mid {
+  background: #f8fafc;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 32rpx;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.info-item:last-child {
+  margin-bottom: 0;
+}
+
+.icon-circle {
+  width: 56rpx;
+  height: 56rpx;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0d9488;
+  font-size: 28rpx;
+  margin-right: 20rpx;
+  box-shadow: 0 4rpx 10rpx rgba(0,0,0,0.02);
+  flex-shrink: 0;
+}
+
+.info-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  font-size: 20rpx;
+  color: #94a3b8;
+  margin-bottom: 4rpx;
+}
+
+.value {
+  font-size: 26rpx;
+  color: #334155;
+  font-weight: 600;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 24rpx;
+  border-top: 1rpx solid #f1f5f9;
+}
+
+.price-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.price-label {
+  font-size: 20rpx;
+  color: #94a3b8;
+  margin-bottom: 4rpx;
+}
+
+.date-text {
+  font-size: 24rpx;
+  color: #64748b;
+  font-weight: 600;
+}
+
+/* 动画 */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.safe-bottom-holder {
+  height: calc(env(safe-area-inset-bottom) + 40rpx);
+}

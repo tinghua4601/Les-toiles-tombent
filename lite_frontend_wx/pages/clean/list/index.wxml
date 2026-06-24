@@ -1,0 +1,63 @@
+<wxs module="utils">
+module.exports.formatDistance = function (val) {
+  if (!val) return 0
+  return (val/1000).toFixed(1)
+}
+</wxs>
+<view class="shop-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="subtitle">共{{filteredData.length}}家店铺</view>
+  </view>
+  <!-- 搜索框 -->
+  <view class="search-box">
+    <view class="search-input">
+      <van-icon name="search" class="search-icon" />
+      <input type="text" placeholder="搜索店铺名称或地址" bindinput="onSearchInput" confirm-type="search" />
+    </view>
+  </view>
+  <!-- 店铺列表 -->
+  <scroll-view class="shop-list" scroll-y="true">
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{filteredData.length === 0}}">
+      <van-icon name="shop-o" size="80rpx" class="empty-icon" />
+      <view class="empty-text" wx:if="{{searchKeyword}}">未找到相关店铺</view>
+      <view class="empty-text" wx:else>暂无店铺数据</view>
+    </view>
+    <!-- 店铺列表项 -->
+    <block wx:for="{{filteredData}}" wx:key="id">
+      <view class="shop-item-wrapper">
+        <view class="shop-item-container" catchtap="handleClick" data-name="item" data-item="{{item}}">
+          <shopItem noRedirect="{{true}}" item="{{item}}" />
+          <view class="role-badge">{{item.roleName}}</view>
+        </view>
+        <view class="item-actions">
+          <view class="action-btn clean-btn" catchtap="handleClick" data-name="打扫" data-item="{{item}}" wx:if="{{item.canClean}}">
+            <van-icon name="brush-o" class="action-icon" />
+            <text>保洁</text>
+          </view>
+          <view class="action-btn record-btn" catchtap="handleClick" data-name="记录" data-item="{{item}}" wx:if="{{item.canViewHistory}}">
+            <van-icon name="records" class="action-icon" />
+            <text>记录</text>
+          </view>
+          <view class="action-btn order-btn" catchtap="handleClick" data-name="订单" data-item="{{item}}" wx:if="{{item.canViewOrders}}">
+            <van-icon name="orders-o" class="action-icon" />
+            <text>订单</text>
+          </view>
+          <view class="action-btn nav-btn" catchtap="handleClick" data-name="导航" data-item="{{item}}">
+            <van-icon name="guide-o" class="action-icon" />
+            <text>导航</text>
+          </view>
+        </view>
+      </view>
+    </block>
+    <!-- 加载状态 -->
+    <view class="loading-state" wx:if="{{filteredData.length > 0}}">
+      <view class="loading-text" wx:if="{{isLoading}}">
+        <van-icon name="loading" class="loading-icon" />
+        加载中...
+      </view>
+      <view class="end-text" wx:if="{{isEndFlag && !isLoading && !searchKeyword}}">— 已经到底啦 —</view>
+    </view>
+  </scroll-view>
+</view>

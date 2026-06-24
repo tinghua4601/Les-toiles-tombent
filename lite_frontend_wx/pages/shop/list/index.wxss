@@ -1,0 +1,261 @@
+/* 容器布局 */
+.shop-container {
+  min-height: 100vh;
+  background: #f2f4f7;
+  padding: 0 32rpx;
+}
+
+.page-header {
+  margin-bottom: 32rpx;
+}
+
+.header-main .title {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 8rpx;
+}
+
+.header-main .subtitle {
+  font-size: 24rpx;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+/* 搜索框 */
+.search-box {
+  margin-bottom: 40rpx;
+}
+
+.search-input {
+  background: #ffffff;
+  height: 96rpx;
+  border-radius: 30rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 32rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.02);
+}
+
+.search-icon {
+  color: #9ca3af;
+  font-size: 32rpx;
+  margin-right: 20rpx;
+}
+
+.search-input input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #111827;
+}
+
+/* 店铺列表滚动区 */
+.shop-list {
+  height: calc(100vh - 350rpx);
+}
+
+/* ---------------- 重新设计的管理卡片 ---------------- */
+.manage-card {
+  background: #ffffff;
+  border-radius: 48rpx;
+  margin-bottom: 40rpx;
+  overflow: hidden;
+  box-shadow: 0 20rpx 40rpx rgba(0, 0, 0, 0.04);
+}
+
+/* 卡片头部：店铺背景与基本信息 */
+.card-info {
+  position: relative;
+  height: 200rpx;
+  overflow: hidden;
+}
+
+.info-bg {
+  width: 100%;
+  height: 100%;
+  filter: brightness(0.7) blur(2rpx);
+}
+
+.info-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 40rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.4));
+}
+
+.info-main {
+  flex: 1;
+}
+
+.shop-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12rpx;
+  text-shadow: 0 2rpx 4rpx rgba(0,0,0,0.3);
+}
+
+.shop-addr {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.status-tag {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 20rpx;
+  color: #ffffff;
+  border: 1rpx solid rgba(255,255,255,0.3);
+}
+
+.status-tag.active {
+  background: rgba(52, 168, 83, 0.3);
+  color: #fff;
+}
+
+/* 卡片底部：功能网格 (3x2) */
+.card-actions {
+  padding: 32rpx 20rpx;
+  background: #ffffff;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20rpx;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx 0;
+  transition: all 0.2s;
+}
+
+.action-item:active {
+  transform: scale(0.92);
+  opacity: 0.7;
+}
+
+.action-icon {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16rpx;
+  font-size: 40rpx;
+}
+
+.action-item text {
+  font-size: 22rpx;
+  color: #4b5563;
+  font-weight: 600;
+}
+
+/* 针对不同功能的图标颜色 */
+.action-icon.config { background: #f0f7ff; color: #3b82f6; }
+.action-icon.order  { background: #f0fdf4; color: #22c55e; }
+.action-icon.user   { background: #fff7ed; color: #f97316; }
+.action-icon.role   { background: #faf5ff; color: #a855f7; }
+.action-icon.clean  { background: #f5f3ff; color: #8b5cf6; }
+.action-icon.delete { background: #fef2f2; color: #ef4444; }
+
+/* 访客态按钮 */
+.guest {
+  padding: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.guest-btn {
+  background: linear-gradient(135deg, #4285f4 0%, #34a853 100%);
+  color: #fff;
+  padding: 20rpx 48rpx;
+  border-radius: 30rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  box-shadow: 0 8rpx 20rpx rgba(66, 133, 244, 0.2);
+}
+
+.distance-info {
+  font-size: 22rpx;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 200rpx;
+}
+
+.empty-img {
+  width: 280rpx;
+  height: 280rpx;
+  margin-bottom: 40rpx;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #9ca3af;
+  margin-bottom: 48rpx;
+}
+
+.empty-action {
+  background: #ffffff;
+  color: #3b82f6;
+  padding: 20rpx 60rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  box-shadow: 0 8rpx 24rpx rgba(0,0,0,0.04);
+}
+
+/* 底部状态 */
+.loading-state {
+  padding: 40rpx 0;
+  text-align: center;
+}
+
+.end-text {
+  font-size: 22rpx;
+  color: #cbd5e1;
+  letter-spacing: 2rpx;
+}
+
+.safe-bottom-holder {
+  height: 120rpx;
+}
+
+/* 动画 */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s cubic-bezier(0.23, 1, 0.32, 1) both;
+}

@@ -1,0 +1,131 @@
+.header {
+  display: flex;
+  width: 100%;
+  padding: 36rpx;
+}
+.header .controlBox {
+  display: flex;
+  width: 100%;
+  min-height: 120rpx;
+  padding: 0 10rpx 10rpx 10rpx;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 2rpx 3rpx 20rpx #e5eaeb;
+  border-radius: 60rpx;
+  overflow-x: auto;
+}
+.header .controlBox .tab {
+  font-size: 32rpx;
+  color: #969799;
+  /* min-width: 160rpx; */
+  white-space: nowrap;
+  padding: 0 36rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.header .controlBox .activeTab {
+  color: #A6C2CE;
+  font-weight: bold;
+  position: relative;
+}
+@keyframes tabBar{
+  from {
+    background: #969799;
+    width: 5%;
+  }
+  to {
+    background: #A6C2CE;
+    width: 30%;
+  }
+}
+.header .controlBox .activeTab::after {
+  animation: tabBar .3s ease-out forwards;
+  content: '';
+  bottom: -20rpx;
+  position: absolute;
+  background: #A6C2CE;
+  width: 0;
+  height: 10rpx;
+  border-radius: 16rpx;
+}
+.backgroundImage {
+  border: 1rpx solid #f1f6f7;
+  border-radius: 30rpx;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  height: 200rpx;
+}
+
+.customContent {
+  padding: 0;
+}
+.listBox {
+  display: flex;
+  flex-direction: column;
+}
+.listBox .item {
+  margin: 10rpx 36rpx;
+  margin-bottom: 36rpx;
+  display: flex;
+  box-shadow: 2rpx 3rpx 20rpx #e5eaeb;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  border-radius: 40rpx;
+}
+.listBox .item .bg {
+  overflow: hidden;
+  width: 180rpx;
+  height: 180rpx;
+  margin-right: 20rpx;
+  border-radius: 40rpx;
+  box-shadow: 2rpx 3rpx 20rpx #e5eaeb;
+}
+.listBox .item .content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: space-between;
+  height: 100%;
+  min-height: 180rpx;
+}
+.listBox .item .content .left {
+  padding: 12rpx 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.listBox .item .content .left .name{
+  font-size: 30rpx;
+  font-weight: 700;
+  color: rgba(26, 26, 26, 1);
+}
+.listBox .item .content .left .address{
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #969799;
+}
+.listBox .item .content .left .businessHours {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #333333;
+}
+.listBox .item .content .right {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: 20rpx;
+}
+.listBox .item .content .right image{
+  width: 55rpx;
+  height: 55rpx;
+}
+.listBox .item .content .right .km {
+  font-size: 26rpx;
+  white-space: nowrap;
+  color: #969799;
+  margin-top: 10rpx;
+}

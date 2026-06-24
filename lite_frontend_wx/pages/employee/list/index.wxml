@@ -1,0 +1,185 @@
+<navbar title="" background="transparent" theme="light" color="#333333" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+
+<view class="employee-container">
+  <view class="page-header" style="padding-top: {{navHeight + 12}}px;">
+    <view class="header-main">
+      <view class="title">{{title}}</view>
+      <view class="subtitle">共 {{filteredData.length}} 名员工</view>
+    </view>
+  </view>
+  
+  <view class="search-box animate-slide-up">
+    <view class="search-input">
+      <van-icon name="search" class="search-icon" />
+      <input type="text" placeholder="搜索姓名/手机号" bindinput="onSearchInput" confirm-type="search"/>
+    </view>
+  </view>
+
+  <scroll-view 
+    class="employee-list" 
+    enhanced="{{true}}" 
+    show-scrollbar="{{false}}" 
+    scroll-y="true" 
+    bindscrolltolower="show"
+    refresher-enabled="{{true}}"
+    refresher-triggered="{{isRefreshing}}"
+    bindrefresherrefresh="onRefresh">
+    
+    <view class="empty-state" wx:if="{{filteredData.length === 0}}">
+      <image class="empty-img" mode="aspectFit" src="/assests/images/empty.png" />
+      <view class="empty-text">{{searchKeyword ? '未找到相关员工' : '暂无相关员工'}}</view>
+      <view class="empty-action" bindtap="goToAddEmployee" wx:if="{{!searchKeyword && !currentQuery.shopId && authFlags.canCreate}}">立即添加</view>
+    </view>
+    
+    <!-- 重新设计的员工卡片 -->
+    <view class="employee-card animate-slide-up" wx:for="{{filteredData}}" wx:key="id" style="animation-delay: {{index * 0.05}}s">
+      <view class="card-body" bindtap="handleClick" data-name="item" data-item="{{item}}">
+        <view class="avatar-section">
+          <view class="avatar-circle">{{item.name[0]}}</view>
+          <view class="identity-badge" style="background: {{item.roleColor}}15; color: {{item.roleColor}}; border: 1rpx solid {{item.roleColor}}30;">
+            <view class="role-dot" style="background: {{item.roleColor}}"></view>
+            <text>{{item.roleName || item.identity || '员工'}}</text>
+          </view>
+        </view>
+        <view class="info-section">
+          <view class="name-row">
+            <text class="name">{{item.name}}</text>
+          </view>
+          <view class="contact-row">
+            <van-icon name="phone-o" />
+            <text>{{item.phone}}</text>
+          </view>
+          <view class="remark-row" wx:if="{{item.remark}}">
+            <van-icon name="notes-o" />
+            <text>{{item.remark}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="card-footer" wx:if="{{(authFlags.canEdit || authFlags.canDelete) && item.userId !== infoData.userId}}">
+        <view class="footer-action edit" catchtap="handleClick" data-name="编辑" data-item="{{item}}" wx:if="{{authFlags.canEdit}}">
+          <van-icon name="edit" /> <text>编辑</text>
+        </view>
+        <view class="footer-divider" wx:if="{{authFlags.canEdit && authFlags.canDelete}}"></view>
+        <view class="footer-action delete" catchtap="handleClick" data-name="删除" data-item="{{item}}" wx:if="{{authFlags.canDelete}}">
+          <van-icon name="delete-o" /> <text>移除</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="loading-state" wx:if="{{filteredData.length > 0}}">
+      <view class="end-text" wx:if="{{isEndFlag && !isLoading}}">
+        <text class="end-dot">·</text>
+        <text class="end-main">THE END</text>
+        <text class="end-dot">·</text>
+      </view>
+    </view>
+    <view class="safe-bottom-holder"></view>
+  </scroll-view>
+  
+  <cornerJumpGroup structure="{{jumpStructure}}" id="{{currentQuery.id}}" bind:handleAction="handleComponentAction" />
+
+  <!-- 已有员工选择弹窗 -->
+  <van-popup show="{{showExistingModal}}" position="bottom" round custom-style="height: 80vh; background: #f2f4f7;">
+    <view class="modal-wrapper">
+      <view class="modal-header">
+        <view class="modal-title-box">
+          <view class="modal-title">选择已有员工</view>
+          <view class="modal-subtitle">从您的员工库中快速添加</view>
+        </view>
+        <view class="modal-close" bindtap="closeExistingModal">
+          <van-icon name="cross" />
+        </view>
+      </view>
+      
+      <scroll-view class="modal-scroll" scroll-y="true" bindscrolltolower="loadExistingEmployees">
+        <view class="existing-list">
+          <view class="existing-item {{selectedEmployeeId === item.id ? 'active' : ''}}" 
+                wx:for="{{existingEmployees}}" 
+                wx:key="id"
+                bindtap="onSelectEmployee" 
+                data-employee="{{item}}">
+            <view class="item-avatar-section">
+              <view class="avatar-box">{{item.name[0]}}</view>
+              <view class="active-dot" wx:if="{{selectedEmployeeId === item.id}}">
+                <van-icon name="success" />
+              </view>
+            </view>
+            <view class="item-info-section">
+              <view class="item-name">{{item.name}}</view>
+              <view class="item-phone">{{item.phone}}</view>
+            </view>
+          </view>
+          
+          <!-- 底部占位符，确保内容不被悬浮按钮遮挡 -->
+          <view class="modal-scroll-placeholder"></view>
+        </view>
+      </scroll-view>
+      
+      <view class="modal-footer">
+        <view class="button-group">
+          <view class="secondary-btn" bindtap="closeExistingModal">取消</view>
+          <view class="primary-btn {{!selectedEmployee ? 'disabled' : ''}}" bindtap="showIdentitySelector">下一步</view>
+        </view>
+      </view>
+    </view>
+  </van-popup>
+
+  <!-- 身份选择弹窗 -->
+  <van-popup show="{{showIdentityModal}}" position="bottom" round custom-style="height: 70vh; background: #f2f4f7;">
+    <view class="modal-wrapper">
+      <view class="modal-header">
+        <view class="modal-title-box">
+          <view class="modal-title">设置身份</view>
+          <view class="modal-subtitle">为员工分配店铺权限</view>
+        </view>
+        <view class="modal-close" bindtap="closeIdentityModal">
+          <van-icon name="cross" />
+        </view>
+      </view>
+      
+      <scroll-view class="modal-scroll" scroll-y="true">
+        <view class="selection-box" wx:if="{{selectedEmployee}}">
+          <view class="selection-card">
+            <view class="selection-avatar">{{selectedEmployee.name[0]}}</view>
+            <view class="selection-detail">
+              <view class="selection-name">{{selectedEmployee.name}}</view>
+              <view class="selection-phone">{{selectedEmployee.phone}}</view>
+            </view>
+          </view>
+        </view>
+        
+        <view class="identity-group">
+          <view class="identity-label-text">请选择员工在当前店铺的角色</view>
+          <view class="identity-grid">
+            <view class="identity-card {{selectedIdentity === item.value ? 'active' : ''}}" 
+                  wx:for="{{identityOptions}}" 
+                  wx:key="value"
+                  bindtap="selectIdentity" 
+                  data-value="{{item.value}}"
+                  style="{{selectedIdentity === item.value ? 'border-color: ' + item.color + '; box-shadow: 0 12rpx 32rpx ' + item.color + '20;' : ''}}">
+              <view class="identity-badge-box" style="background: linear-gradient(135deg, {{item.color}}, {{item.color}}cc); box-shadow: 0 8rpx 16rpx {{item.color}}40;">
+                {{item.char}}
+              </view>
+              <view class="identity-name-text" style="{{selectedIdentity === item.value ? 'color: ' + item.color + ';' : ''}}">{{item.name}}</view>
+              <view class="identity-active-dot" wx:if="{{selectedIdentity === item.value}}" style="background: {{item.color}};">
+                <van-icon name="success" />
+              </view>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 底部占位符 -->
+        <view class="modal-scroll-placeholder"></view>
+      </scroll-view>
+      
+      <view class="modal-footer">
+        <view class="button-group">
+          <view class="secondary-btn" bindtap="closeIdentityModal">取消</view>
+          <view class="primary-btn {{!selectedIdentity ? 'disabled' : ''}}" bindtap="confirmIdentitySelection">确定添加</view>
+        </view>
+      </view>
+    </view>
+  </van-popup>
+</view>
+

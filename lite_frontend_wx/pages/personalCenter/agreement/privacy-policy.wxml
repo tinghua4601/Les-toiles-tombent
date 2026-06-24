@@ -1,0 +1,59 @@
+<navbar title="隐私政策" background="#F4F7FB" theme="light" color="#1E293B" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+<view class="privacy-container" style="padding-top: {{navHeight}}px;">
+  <view class="privacy-header">
+    <text class="privacy-title">隐私政策</text>
+    <text class="privacy-subtitle">街坊Link (StreetLink) 隐私保护承诺</text>
+  </view>
+
+  <scroll-view class="privacy-content" scroll-y="true">
+    <view class="section">
+      <text class="section-title">1. 我们如何收集您的信息</text>
+      <text class="section-content">
+        为了向您提供精准的无人空间管理服务，我们需要收集以下信息：
+        • 手机号码：用于账号注册及下发登录验证码，这是您使用云端控制权的身份标识。
+        • 地理位置：用于为您推荐距离最近的门店/房间，并帮助您在地图中进行导航。
+        • IoT 操作记录：我们会记录您通过小程序进行的“远程开门”、“电源操作”等动作的指令详情，这包含操作时间及设备端返回的状态结果。
+      </text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">2. 信息的使用目的</text>
+      <text class="section-content">
+        2.1 确保服务安全：操作日志仅用于当发生经济纠纷、设施损坏或安全事故时的溯源审计。
+        2.2 优化用户体验：地理位置信息仅供寻找周边资源使用。
+        2.3 合规性要求：我们根据国家相关法律法规存储交易记录与身份核验信息。
+      </text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">3. 信息的共享与披露</text>
+      <text class="section-content">
+        3.1 支付服务：当您进行预约支付时，我们会将您的必要交易信息与微信支付（财付通）共享，以完成资金结算。
+        3.2 法律要求：除法律明确规定、政府行政指令或维护公共安全外，我们不会将您的个人隐私信息披露给任何第三方。
+      </text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">4. IoT 设施与数据采集</text>
+      <text class="section-content">
+        4.1 室内传感器：空间内可能部署有人体感应器、电量统计模块，仅用于计费逻辑（判断人走断电）与能耗统计。
+        4.2 摄像头说明：部分门店公共区域由于安全合规要求可能部署有安防摄像头，相关影像资料仅由物业/门店方依法保存，平台方不参与日常监控。
+      </text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">5. 您的隐私权利</text>
+      <text class="section-content">
+        您可以通过小程序“个人中心”查询您的预约记录、操作明细，并在注销账号时请求彻底卸载相关由于非法律留存要求的个人数据。
+        
+        本隐私政策最后更新时间：2026 年 4 月 19 日。
+      </text>
+    </view>
+  </scroll-view>
+
+  <view class="privacy-footer">
+    <view class="back-button" bindtap="goBack">
+      <text class="back-text">我已了解并返回</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,30 @@
+<view class="fab-container">
+  <!-- 子菜单组 -->
+  <view class="fab-menu {{controlBox.flag ? 'active' : ''}}">
+    <view 
+      class="fab-item" 
+      wx:for="{{structure}}" 
+      wx:key="index" 
+      bindtap="handleClick" 
+      data-name="{{item.name}}" 
+      data-item="{{item}}"
+      style="transition-delay: {{(structure.length - 1 - index) * 0.05}}s;"
+    >
+      <view class="fab-label">{{item.name}}</view>
+      <view class="fab-icon-box">
+        <image class="fab-icon" mode="aspectFit" src="{{item.image}}" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 主开关按钮 -->
+  <view class="fab-main {{controlBox.flag ? 'active' : ''}}" bindtap="handleClick" data-name="展开">
+    <view class="main-icon-box">
+      <view class="icon-line line-1"></view>
+      <view class="icon-line line-2"></view>
+    </view>
+  </view>
+
+  <!-- 全屏遮罩（点击收起） -->
+  <view class="fab-mask" wx:if="{{controlBox.flag}}" bindtap="collapseMenu"></view>
+</view>

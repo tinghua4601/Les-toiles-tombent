@@ -1,0 +1,13 @@
+{
+  "usingComponents": {
+      "van-button": "@vant/weapp/button/index",
+      "van-popup": "@vant/weapp/popup/index",
+      "van-calendar": "@vant/weapp/calendar/index",
+      "van-icon": "@vant/weapp/icon/index",
+      "van-dropdown-menu": "@vant/weapp/dropdown-menu/index",
+      "van-dropdown-item": "@vant/weapp/dropdown-item/index",
+      "van-dialog": "@vant/weapp/dialog/index",
+      "navbar": "../../../components/navbar/index"
+  },
+  "navigationStyle": "custom"
+}

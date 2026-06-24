@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "shopItem": "../../../components/shopItem/index",
+    "van-icon": "@vant/weapp/icon/index",
+    "navbar": "../../../components/navbar/index"
+  },
+  "navigationStyle": "custom",
+  "enableShareAppMessage": true,
+  "enableShareTimeline": true
+}

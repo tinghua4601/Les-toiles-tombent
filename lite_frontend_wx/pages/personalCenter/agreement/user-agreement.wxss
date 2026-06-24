@@ -1,0 +1,2 @@
+/* 引入通用协议样式 */
+@import "agreement.wxss";

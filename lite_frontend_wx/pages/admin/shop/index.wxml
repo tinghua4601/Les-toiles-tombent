@@ -1,0 +1,92 @@
+<navbar title="" background="#fff" theme="light" color="#000" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+
+<view class="page-container">
+  <!-- 顶部状态概览 (Hero Header) -->
+  <view class="hero-header-wrap" style="padding-top: {{navHeight + 10}}px;">
+    <view class="hero-card animate-slide-up">
+      <view class="hero-bg-shape"></view>
+      <view class="hero-label">MERCHANT NETWORK</view>
+      <view class="hero-title">平台店铺</view>
+      <view class="hero-stats">
+        <view class="stat-item">
+          <text class="stat-value">{{shopTotal}}</text>
+          <text class="stat-label">入驻总数</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-value">{{loading ? '...' : shopList.length}}</text>
+          <text class="stat-label">当前显示</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 粘性筛选栏 (Sticky Filter) -->
+  <view class="sticky-filter-bar animate-slide-up" style="animation-delay: 0.1s; top: {{navHeight}}px;">
+    <view class="search-box">
+      <van-search
+        value="{{ keyword }}"
+        placeholder="搜索店铺名称"
+        use-action-slot
+        bind:change="onSearchChange"
+        bind:search="onSearch"
+        background="transparent"
+      >
+        <view slot="action" bindtap="onSearch" class="search-btn">搜索</view>
+      </van-search>
+    </view>
+  </view>
+
+  <view class="content-scroll">
+    <view class="list-wrapper">
+      <view wx:if="{{shopList.length === 0}}" class="empty-state">
+        <van-icon name="shop-o" size="48px" color="#cbd5e1" />
+        <view class="empty-text">暂无相关店铺数据</view>
+      </view>
+      
+      <view class="modern-card animate-slide-up" wx:for="{{shopList}}" wx:key="id" style="animation-delay: {{index * 0.05}}s">
+        <view class="card-top">
+          <view class="order-badge">SHOP</view>
+          <text class="order-no">{{item.shopName || '未命名店铺'}}</text>
+          <view class="status-tag {{item.isBlocked ? 'tag-error' : (item.businessStatus == 0 ? 'tag-success' : 'tag-gray')}}">
+            {{item.isBlocked ? '已封禁' : (item.businessStatus == 0 ? '营业中' : (item.businessStatus == 1 ? '已打烊' : '停用'))}}
+          </view>
+        </view>
+        
+        <view class="card-mid">
+          <view class="info-group">
+            <view class="info-item">
+              <view class="icon-circle"><van-icon name="location-o" /></view>
+              <view class="info-content">
+                <text class="label">详细地址</text>
+                <text class="value">{{item.address || '未填写地址'}}</text>
+              </view>
+            </view>
+            <view class="info-item">
+              <view class="icon-circle"><van-icon name="phone-o" /></view>
+              <view class="info-content">
+                <text class="label">联系电话</text>
+                <text class="value">{{item.phone || '未填写电话'}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="card-bottom">
+          <view class="price-box">
+            <text class="price-label">创建于</text>
+            <view class="price-main">
+              <text class="date-text">{{item._createdAt}}</text>
+            </view>
+          </view>
+          <view class="action-arrow">
+            <van-icon name="arrow" color="#cbd5e1" />
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 底部占位 -->
+    <view class="safe-bottom-holder"></view>
+  </view>
+</view>

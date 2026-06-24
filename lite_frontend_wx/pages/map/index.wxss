@@ -1,0 +1,289 @@
+.homeContainer {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+/* 顶部遮罩 */
+.top-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0) 100%);
+  z-index: 90;
+  pointer-events: none;
+}
+
+/* 顶部专业集成栏 */
+.top-bar-pro {
+  position: absolute;
+  left: 32rpx;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-radius: 100rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 16rpx 48rpx rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+  padding: 0 8rpx;
+  overflow: hidden;
+}
+
+.action-btn {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+}
+
+.action-btn:active {
+  background: rgba(0, 0, 0, 0.05);
+  transform: scale(0.9);
+}
+
+.divider {
+  width: 1rpx;
+  height: 32rpx;
+  background: rgba(0, 0, 0, 0.08);
+  margin: 0 4rpx;
+}
+
+.search-flex-area {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 16rpx;
+  gap: 12rpx;
+}
+
+.search-text-tip {
+  font-size: 26rpx;
+  color: #9ca3af;
+  letter-spacing: 0.5rpx;
+}
+
+.refresh-action {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.refresh-action:active {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+
+.side-btn {
+  width: 88rpx;
+  height: 88rpx;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.1);
+}
+
+.side-btn image {
+  width: 44rpx;
+  height: 44rpx;
+}
+.centerPosition {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  width: 0rpx;
+  height: 0rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.centerPositionMarker {
+  position: relative;
+  bottom: 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.centerPosition .nearInfo {
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: #111827;
+  font-size: 24rpx;
+  font-weight: 700;
+  padding: 8rpx 20rpx;
+  margin-bottom: 12rpx;
+  border-radius: 30rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+.centerPosition .img {
+  width: 120rpx;
+  height: 120rpx;
+  filter: drop-shadow(0 8rpx 16rpx rgba(0,0,0,0.2));
+}
+
+.getLocation {
+  bottom: 230rpx;
+  left: 40rpx;
+  position: fixed;
+  z-index: 10;
+  width: 100rpx;
+  height: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+    background: rgba(255, 255, 255, 0.6) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-radius: 50%;
+  border: 2rpx solid rgba(255, 255, 255, 0.8) !important;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.2s;
+}
+
+.getLocation .image {
+  width: 64rpx;
+  height: 64rpx;
+
+}
+
+.getLocation .image:active {
+  transform: scale(0.9);
+  background: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* 遮罩层 - 捕获点击事件 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 99;
+  background: rgba(0, 0, 0, 0.2); /* 降低遮罩饱和度 */
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: all 0.3s ease-in-out;
+}
+
+.modal-mask.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-mask.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.markerModal {
+  will-change: transform, opacity;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  position: absolute;
+  z-index: 100;
+  left: 32rpx;
+  right: 32rpx;
+  bottom: 80rpx;
+  display: flex;
+  flex-direction: column;
+  color: #111827;
+}
+
+.modal-handle {
+  width: 80rpx;
+  height: 8rpx;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4rpx;
+  margin: 0 auto 16rpx;
+}
+
+.bottom-info-pill {
+  position: absolute;
+  left: 32rpx;
+  bottom: 60rpx;
+  padding: 12rpx 28rpx;
+  background: rgba(17, 24, 39, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 24rpx;
+  border-radius: 40rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.2);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+}
+
+.bottom-info-pill .highlight {
+  color: #fbbf24;
+  font-weight: bold;
+  margin: 0 8rpx;
+  font-size: 28rpx;
+}
+
+.markerModal shopItem {
+  box-shadow: 0 20rpx 60rpx rgba(0,0,0,0.15);
+  border-radius: 40rpx;
+  overflow: hidden;
+}
+
+.rotating {
+  animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.notice-bar-wrap {
+  position: absolute;
+  left: 32rpx;
+  z-index: 110;
+  border-radius: 100rpx;
+  overflow: hidden;
+  box-shadow: 0 12rpx 32rpx rgba(0, 0, 0, 0.1);
+  border: 1rpx solid rgba(255, 255, 255, 0.8);
+}
+
+.notice-bar-custom {
+  height: 72rpx !important;
+  font-size: 24rpx !important;
+  padding: 0 24rpx !important;
+  border-radius: 100rpx !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out both;
+}

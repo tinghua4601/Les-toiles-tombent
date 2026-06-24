@@ -1,0 +1,146 @@
+<navbar title="" background="transparent" color="#ffffff" back="{{true}}"></navbar>
+<view class="page-container">
+  <!-- 店铺头部信息 -->
+  <view class="shop-header">
+    <view class="shop-banner">
+      <image mode="aspectFill" class="banner-image" src="{{currentData.content.backgroundImage}}" />
+      <view class="banner-overlay">
+        <view class="shop-title-group">
+          <view class="shop-title">{{currentData.content.shopName}}</view>
+          <view class="address-row" bindtap="handleClick" data-name="导航">
+            <text class="address-icon">📍</text>
+            <text class="address-text">{{currentData.content.address}}</text>
+          </view>
+        </view>
+        <view class="favorite-btn" bindtap="handleClick" data-name="收藏">
+          <view class="icon-heart {{currentData.isFavorite ? 'active' : ''}}"></view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 快捷操作区 (网格化卡片风格) -->
+    <view class="action-grid">
+      <view wx:if="{{!authFlags.isOwner}}" class="grid-item" bindtap="handleClick" data-name="电话">
+        <view class="grid-icon phone"><text>📞</text></view>
+        <view class="grid-label">联系店铺</view>
+      </view>
+      <view wx:if="{{!authFlags.isOwner}}" class="grid-item" bindtap="handleClick" data-name="导航">
+        <view class="grid-icon nav"><text>🧭</text></view>
+        <view class="grid-label">地图导航</view>
+      </view>
+      
+      <!-- 房东操作 -->
+      <view wx:if="{{authFlags.canAddRoom}}" class="grid-item" bindtap="handleClick" data-name="添加房间">
+        <view class="grid-icon"><van-icon name="plus" size="56rpx" color="#1f2937" /></view>
+        <view class="grid-label">添加房间</view>
+      </view>
+      <view wx:if="{{authFlags.canManageRole}}" class="grid-item" bindtap="handleClick" data-name="角色管理">
+        <view class="grid-icon"><van-icon name="manager-o" size="56rpx" color="#1f2937" /></view>
+        <view class="grid-label">角色管理</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 房间列表 -->
+  <view class="rooms-section">
+    <view class="section-header">
+      <view class="section-title">房间列表</view>
+      <view class="section-badge">{{roomList.length}}</view>
+    </view>
+    
+    <scroll-view class="rooms-scroll" scroll-y="true" bindscrolltolower="show">
+      <view class="room-card" wx:for="{{roomList}}" wx:key="index">
+        <view class="room-top">
+          <view class="room-image-wrap">
+            <image mode="aspectFill" wx:if="{{item.images[0]}}" class="room-image" src="{{item.images[0].url}}" />
+            <view wx:else class="room-image-placeholder">
+              <text class="placeholder-emoji">🏠</text>
+            </view>
+          </view>
+          <view class="room-main">
+            <view class="room-name-row">
+              <text class="room-name">{{item.name}}</text>
+              <view wx:if="{{authFlags.canEditRoom && item.deviceCount > 0}}" 
+                    class="status-badge {{item.onlineCount === item.deviceCount ? 'online' : (item.onlineCount > 0 ? 'partial' : 'offline')}}" 
+                    bindtap="handleClick" data-name="设备详情" data-item="{{item}}">
+                <view class="dot"></view>
+                <text>{{item.onlineCount}}/{{item.deviceCount}} 在线</text>
+              </view>
+            </view>
+            <view class="room-info">{{item.info}}</view>
+            <view class="room-price">
+              <text class="price-unit">¥</text>
+              <text class="price-val">{{item.hourlyWage}}</text>
+              <text class="price-label">/小时</text>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 时间段预览 -->
+        <view class="time-preview">
+          <timeSlot selectedTimeSlots="{{item.selectedTimeSlots}}"></timeSlot>
+        </view>
+        
+        <!-- 底部操作 -->
+        <view class="room-footer">
+          <view wx:if="{{authFlags.canEditRoom}}" class="room-btn edit" bindtap="handleClick" data-item="{{item}}" data-name="编辑房间">
+            <text class="btn-emoji">✏️</text>
+            <text>编辑</text>
+          </view>
+          <view class="room-btn book" bindtap="handleClick" data-item="{{item}}" data-name="预订">
+            <text>立即预订</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="empty-state" wx:if="{{!roomList.length}}">
+        <text class="empty-emoji">🏠</text>
+        <text>暂无可用房间信息</text>
+      </view>
+      
+      <!-- 违规举报移到列表最底部，保持低调 (商家不可见) -->
+      <view wx:if="{{!authFlags.isOwner}}" class="report-wrapper" bindtap="handleClick" data-name="举报">
+        <text class="report-text">违规举报</text>
+      </view>
+      
+      <view class="safe-bottom"></view>
+    </scroll-view>
+  </view>
+
+  <!-- 设备详情弹窗 -->
+  <van-popup show="{{ popupShow }}" round position="bottom" custom-style="background: rgba(255,255,255,0.9); backdrop-filter: blur(20px); border-radius: 40rpx 40rpx 0 0; min-height: 50%;" bind:close="onClose" closeable>
+    <view class="popup-container">
+      <view class="popup-header">
+        <view class="popup-title">{{popupData.name}} 设备状态</view>
+        <view class="popup-actions">
+          <view class="action-item {{isRefreshing ? 'rotating' : ''}}" bindtap="handleClick" data-name="刷新设备">
+             <van-icon name="replay" size="16px" />
+          </view>
+          <view wx:if="{{authFlags.canOTA}}" class="action-item ota" bindtap="handleClick" data-name="OTA升级" data-item="{{popupData}}">
+             <van-icon name="upgrade" size="16px" />
+          </view>
+        </view>
+      </view>
+      
+      <scroll-view scroll-y class="device-scroll">
+        <view class="device-item" wx:for="{{popupData.deviceInfo}}" wx:key="index">
+          <view class="device-info">
+            <view class="device-label">{{item.info || '智能设备'}}</view>
+            <view class="device-sn">SN: {{item.modelNumber}}</view>
+            <view class="tag-row">
+              <block wx:if="{{item.isOnline}}">
+                <view class="tag {{item.pwr === 1 ? 'on' : 'off'}}">{{item.pwr === 1 ? '供电中' : '已断电'}}</view>
+                <view class="tag {{item.door === 1 ? 'open' : 'closed'}}">{{item.door === 1 ? '已开锁' : '已关锁'}}</view>
+              </block>
+              <view wx:else class="tag unknown">离线</view>
+            </view>
+          </view>
+          <view class="device-side">
+            <view class="online-dot {{item.isOnline ? 'active' : ''}}"></view>
+            <text class="online-text {{item.isOnline ? 'active' : ''}}">{{item.isOnline ? '在线' : '离线'}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </van-popup>
+</view>

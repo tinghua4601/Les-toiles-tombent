@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "van-icon": "@vant/weapp/icon/index",
+    "navbar": "../../../components/navbar/index"
+  },
+  "navigationStyle": "custom"
+}

@@ -1,0 +1,102 @@
+<wxs module="utils">
+module.exports.formatDistance = function (val) {
+  if (!val) return 0
+  return (val/1000).toFixed(1)
+}
+</wxs>
+
+<navbar title="" background="transparent" theme="light" color="#333333" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+
+<view class="shop-container">
+  <view class="page-header" style="padding-top: {{navHeight + 12}}px;">
+    <view class="header-main">
+      <view class="title">店铺管理</view>
+      <view class="subtitle">共管理 {{filteredData.length}} 家门店</view>
+    </view>
+  </view>
+  
+  <view class="search-box animate-slide-up">
+    <view class="search-input">
+      <van-icon name="search" class="search-icon" />
+      <input type="text" placeholder="搜索店铺名称" bindinput="onSearchInput" confirm-type="search"/>
+    </view>
+  </view>
+
+  <scroll-view 
+    class="shop-list" 
+    enhanced="{{true}}" 
+    show-scrollbar="{{false}}" 
+    scroll-y="true" 
+    bindscrolltolower="show"
+    refresher-enabled="{{true}}"
+    refresher-triggered="{{isRefreshing}}"
+    bindrefresherrefresh="onRefresh">
+    
+    <view class="empty-state" wx:if="{{filteredData.length === 0}}">
+      <image class="empty-img" mode="aspectFit" src="/assests/images/empty.png" />
+      <view class="empty-text">暂无相关店铺</view>
+      <view class="empty-action" bindtap="goToAddShop" wx:if="{{!searchKeyword}}">立即创建</view>
+    </view>
+    
+    <!-- 重新设计的店铺卡片 -->
+    <view class="manage-card animate-slide-up" wx:for="{{filteredData}}" wx:key="id" style="animation-delay: {{index * 0.05}}s">
+      <!-- 头部：店铺信息 -->
+      <view class="card-info" bindtap="handleClick" data-name="详情" data-item="{{item}}">
+        <image class="info-bg" mode="aspectFill" src="{{item.backgroundImage}}" />
+        <view class="info-overlay">
+          <view class="info-main">
+            <view class="shop-name">{{item.shopName}}</view>
+            <view class="shop-addr">
+              <van-icon name="location-o" /> {{item.address}}
+            </view>
+          </view>
+          <view class="status-tag {{item.businessStatus == 0 ? 'active' : ''}}">
+            {{item.businessStatusName || '运行中'}}
+          </view>
+        </view>
+      </view>
+
+      <!-- 底部：功能矩阵 -->
+      <view class="card-actions" wx:if="{{infoData.userId == item.userId}}">
+        <view class="action-grid">
+          <view class="action-item" catchtap="handleClick" data-name="配置" data-item="{{item}}">
+            <view class="action-icon config"><van-icon name="setting-o" /></view>
+            <text>基础配置</text>
+          </view>
+          <view class="action-item" catchtap="handleClick" data-name="订单管理" data-item="{{item}}">
+            <view class="action-icon order"><van-icon name="orders-o" /></view>
+            <text>订单管理</text>
+          </view>
+          <view class="action-item" catchtap="handleClick" data-name="店员管理" data-item="{{item}}">
+            <view class="action-icon user"><van-icon name="friends-o" /></view>
+            <text>店员管理</text>
+          </view>
+          <view class="action-item" catchtap="handleClick" data-name="保洁记录" data-item="{{item}}">
+            <view class="action-icon clean"><van-icon name="records" /></view>
+            <text>保洁记录</text>
+          </view>
+          <view class="action-item" catchtap="handleClick" data-name="删除" data-item="{{item}}">
+            <view class="action-icon delete"><van-icon name="delete-o" /></view>
+            <text>删除店铺</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="card-actions guest" wx:else>
+        <view class="guest-btn" catchtap="handleClick" data-name="导航" data-item="{{item}}">
+          <van-icon name="guide-o" /> <text>地图导航</text>
+        </view>
+        <view class="distance-info" wx:if="{{item.distance}}">
+          距离您 {{utils.formatDistance(item.distance)}} km
+        </view>
+      </view>
+    </view>
+    
+    <view class="loading-state" wx:if="{{filteredData.length > 0}}">
+      <view class="end-text" wx:if="{{isEndFlag && !isLoading}}">— 已经到底啦 —</view>
+    </view>
+    <view class="safe-bottom-holder"></view>
+  </scroll-view>
+  
+  <cornerJumpGroup structure="{{jumpStructure}}" />
+</view>

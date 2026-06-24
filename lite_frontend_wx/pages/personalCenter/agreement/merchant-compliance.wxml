@@ -1,0 +1,57 @@
+<navbar title="商家合规协议" background="#F4F7FB" theme="light" color="#1E293B" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+<view class="agreement-container" style="padding-top: {{navHeight}}px;">
+  <view class="agreement-header">
+    <text class="agreement-title">商家安全合规经营承诺书</text>
+    <text class="agreement-subtitle">街坊Link (StreetLink) 商家入驻合规协议</text>
+  </view>
+
+  <scroll-view class="agreement-content" scroll-y="true">
+    <view class="section">
+      <text class="section-title">1. 合规总则</text>
+      <text class="section-content">
+        商家申请接入“街坊Link”智能空间管理系统，承诺严格遵守国家各项法律法规。商家理解并同意，本平台仅作为提供物联网技术、预约管理及自助控制的底层技术服务商，不参与商家的实际线下经营与利益分配，亦不对商家的线下行为承担担保责任。**商家承诺所提交的营业执照真实有效，并对其经营行为承担完整法律责任。**
+      </text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">2. 禁止违法违规活动</text>
+      <text class="section-content">
+        商家承诺绝不利用本系统及其提供的物联网设施从事任何违法违规活动，包括但不限于：
+        • **禁止赌博**：严禁利用系统管理的房间进行聚众赌博、非法博彩或其他变相赌博行为。
+        • **禁止非法结算**：严禁利用本系统或关联积分进行赌资结算或非法兑现。
+        • **禁止其他非法行为**：严禁从事吸毒、暴力、色情内容展示、洗钱或恐怖融资活动。
+      </text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">3. 技术中立与风险隔离</text>
+      <text class="section-content">
+        3.1 商家承认本平台所收取的费用为“技术服务/订阅费用”，性质上属于中立的工具租用费，不应被视为参与线下经营的收益分成。
+        3.2 商家作为其线下空间的经营主体与安全第一责任人，须对入场人员及场内活动承担全部法律责任。
+        3.3 如因商家违规产生的行政处罚或刑事纠纷，均由商家个人/单位独立承担，与本平台无关。
+      </text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">4. 监管与处罚机制</text>
+      <text class="section-content">
+        4.1 投诉核查：若本平台收到有关该商家违规活动（如群众举报、监管预警）的投诉，平台有权采取调查核实。
+        4.2 紧急关停：一旦发现商家有明显违法行为或严重信誉违规，平台有权在不事先通知的情况下，立即冻结商家的 IoT 控制权限、下架店铺信息并保留相关证据以配合公安机关。
+        4.3 证据溯源：商家同意平台记录并保存系统内的关键控制日志，作为合规审计及纠纷处理的法律证据。
+      </text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">5. 声明与生效</text>
+      <text class="section-content">
+        商家点击确认本协议即视为其已充分知悉上述条款。如商家违反承诺，应当全额赔偿因其违法行为给本平台造成的任何经济及名誉损失。
+      </text>
+    </view>
+  </scroll-view>
+
+  <view class="agreement-footer">
+    <view class="back-button" bindtap="goBack">
+      <text class="back-text">确认并返回</text>
+    </view>
+  </view>
+</view>

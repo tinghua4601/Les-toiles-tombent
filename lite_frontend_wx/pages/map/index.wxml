@@ -1,0 +1,82 @@
+<view class="homeContainer">
+	<map
+	 id="map"
+	 longitude="{{currentLocation.longitude}}"
+	 latitude="{{currentLocation.latitude}}"
+	 scale="{{scale}}"
+
+	 markers="{{markers.content}}"
+	 polyline="{{polyline}}"
+	 bindmarkertap="markertap"
+	 bindregionchange="regionchange"
+	 show-location
+   style="width:100%;height:100%"
+	 bindtap="handleMapClick"
+  >
+  </map>
+
+  <!-- 顶部渐变遮罩，提升搜索栏辨识度 -->
+  <view class="top-mask" style="height: {{navTop + navHeight + 20}}px;"></view>
+
+  <!-- 顶部全功能集成栏 (三段式专业布局) -->
+  <view class="top-bar-pro" style="top: {{navTop}}px; height: {{navHeight}}px; width: {{searchWidth}}px;">
+    <!-- 左侧：扫码入口 -->
+    <view class="action-btn scan-btn" bindtap="handleClick" data-name="扫码">
+      <van-icon name="scan" size="38rpx" color="#111827" />
+    </view>
+    
+    <view class="divider"></view>
+
+    <!-- 中间：搜索区域 -->
+    <view class="search-flex-area" bindtap="handleClick" data-name="搜索">
+      <van-icon name="search" size="34rpx" color="#9ca3af" />
+      <text class="search-text-tip">寻找附近的店铺...</text>
+    </view>
+
+    <!-- 右侧：刷新动作 -->
+    <view class="action-btn refresh-btn-integrated {{refreshing ? 'rotating' : ''}}" catchtap="show" data-name="刷新">
+      <van-icon name="replay" size="34rpx" color="#4b5563" />
+    </view>
+  </view>
+
+  <!-- 平台公告栏 (Floating Notice Bar) -->
+  <view class="notice-bar-wrap animate-fade-in" wx:if="{{sysConfig.showAnnouncement && sysConfig.announcement && showNotice}}" style="top: {{navTop + navHeight + 18}}px; width: {{searchWidth}}px;">
+    <van-notice-bar
+      mode="closeable"
+      left-icon="bullhorn-o"
+      text="{{sysConfig.announcement}}"
+      scrollable
+      speed="40"
+      background="rgba(255, 255, 255, 0.95)"
+      color="#4f46e5"
+      custom-class="notice-bar-custom"
+      bind:close="onCloseNotice"
+    />
+  </view>
+
+
+	<view class="centerPosition" bindtap="handleClick">
+		<view class="centerPositionMarker">
+			<view class="nearInfo" wx:if="{{currentData.nearestDistance}}">{{currentData.nearestDistance}} km</view>
+			<image mode="aspectFit" class="img" src="../../assests/images/中心定位.png" />
+		</view>
+	</view>
+
+  <view class="getLocation" bindtap="handleClick" data-name="获取位置">
+    <image class="image"  mode="aspectFit" src="/assests/images/定位.png" />
+  </view>
+	<!-- 遮罩层 - 当弹窗显示时捕获所有点击 -->
+	<view class="modal-mask {{markerModal.visible ? 'show' : 'hide'}}" catchtap="handleMaskClick"></view>
+	<!-- 通用跳转 -->
+	<cornerJumpGroup class="corner-jump-group" structure="{{jumpStructure}}" bind:handleSearch="handleSearch"  bindtap="handleSuspensionClick"/>
+  <view class="markerModal {{markerModal.data.backgroundImage && 'markerModelHasBg'}}" style="transform: translateY({{markerModal.visible ? '0' :'120%'}}); opacity:{{markerModal.visible ? '1' : '0'}}" bindtap="handleClick" data-name="详情">
+    <view class="modal-handle"></view>
+		<shopItem item="{{markerModal.data}}"></shopItem>
+	</view>
+
+  <!-- 底部左侧信息小窗 -->
+  <view class="bottom-info-pill" wx:if="{{currentData.data.content.length > 0}}">
+    附近共有 <text class="highlight">{{currentData.data.content.length}}</text> 家店铺
+  </view>
+</view>
+

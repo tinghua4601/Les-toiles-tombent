@@ -1,0 +1,101 @@
+<navbar title="{{ formModel.id ? '编辑房间' : '新增房间' }}" background="transparent" theme="dark" color="#333333" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+
+<view class="page-container">
+  <scroll-view class="content-scroll" scroll-y="true" style="padding-top: {{navHeight + 10}}px;">
+    
+    <!-- 顶部主卡片：房间名称 (类似 Realme 顶部的绿色大卡片) -->
+    <view class="hero-card">
+      <view class="hero-bg-shape"></view>
+      <view class="hero-header">房间名称</view>
+      <input class="hero-input" placeholder="点此输入..." placeholder-class="hero-ph" data-name="name" value="{{ formModel.name }}" id="name" bindinput="bindinput" />
+      
+      <!-- 内部小组件 -->
+      <view class="hero-badge">
+        <van-icon name="passed" size="14px" />
+        <text style="margin-left:8rpx;">{{ formModel.id ? '信息已录入' : '信息草稿' }}</text>
+      </view>
+    </view>
+
+    <!-- 栅格卡片：价格与折扣 (类似 Realme 中间的方块) -->
+    <view class="grid-cards">
+      <view class="grid-card">
+        <view class="grid-icon"><van-icon name="balance-o" size="24px" color="#333"/></view>
+        <view class="grid-label">每小时费用</view>
+        <view class="grid-value">
+           <text class="grid-prefix">¥</text>
+           <input class="grid-input" type="digit" placeholder="0.00" data-name="hourlyWage" value="{{ formModel.hourlyWage }}" id="hourlyWage" bindinput="bindinput" />
+        </view>
+      </view>
+      <view class="grid-card">
+        <view class="grid-icon"><van-icon name="discount" size="24px" color="#333"/></view>
+        <view class="grid-label">折扣率 ({{ discountPercent }}%)</view>
+        <view class="grid-value">
+           <van-stepper value="{{ formModel.discountRate }}" min="0.1" max="1" step="0.01" bind:change="onChange" button-size="44rpx" input-width="90rpx" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 列表卡片：基本配置 (类似 Realme 底部的列表) -->
+    <view class="list-card">
+      <view class="list-row flex-col no-border">
+        <view class="list-label" style="margin-bottom: 20rpx;">房间描述</view>
+        <textarea class="list-area" placeholder="请详细描述房间设施及环境..." placeholder-class="list-ph" data-name="info" value="{{ formModel.info }}" id="info" bindinput="bindinput" maxlength="200" />
+      </view>
+    </view>
+
+    <view class="list-card">
+      <view class="list-row flex-col no-border">
+        <view class="list-label" style="margin-bottom: 20rpx;">展示图片 <text class="list-tip">建议上传 3 张高清图</text></view>
+        <van-uploader bind:delete="handleDeleteImage" max-count="3" file-list="{{ formModel['images'] }}" bind:after-read="afterRead" upload-icon="plus" />
+      </view>
+    </view>
+
+    <!-- 设备信息配置 -->
+    <view class="section-title">设备配置 <text class="section-badge">{{ formModel.deviceInfo.length }}</text></view>
+    
+    <view class="device-list">
+      <view class="list-card device-card" wx:for="{{formModel.deviceInfo}}" wx:key="index">
+        <view class="device-header">
+          <view class="device-title-wrap">
+            <van-icon name="desktop-o" size="18px" color="#333" />
+            <text class="device-idx">设备 0{{index + 1}}</text>
+          </view>
+          <view class="device-del" wx:if="{{ formModel.deviceInfo.length > 1 }}" bindtap="deleteDevice" data-index="{{ index }}">
+            <text>删除</text>
+          </view>
+        </view>
+        
+        <view class="list-row">
+          <view class="list-label">设备编号</view>
+          <input class="list-input" placeholder="未设置" placeholder-class="list-ph" data-name="modelNumber" value="{{ item.modelNumber }}" data-index="{{index}}" id="modelNumber" bindinput="bindinput1" />
+        </view>
+        <view class="list-row">
+          <view class="list-label">设备描述</view>
+          <input class="list-input" placeholder="未设置" placeholder-class="list-ph" data-name="info" value="{{ item.info }}" id="info" data-index="{{index}}" bindinput="bindinput1" />
+        </view>
+        <view class="list-row no-border">
+          <view class="list-label">设备密码</view>
+          <input class="list-input" placeholder="未设置" placeholder-class="list-ph" data-name="password" value="{{ item.password }}" id="password" data-index="{{index}}" bindinput="bindinput1" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 新增设备按钮 - 融合卡片风格 -->
+    <view class="add-card-btn" bindtap="handleClick" data-name="添加设备">
+      <van-icon name="plus" size="18px" color="#666" />
+      <text>新增一台设备</text>
+    </view>
+
+    <view class="safe-bottom-holder"></view>
+  </scroll-view>
+
+  <!-- 底部操作栏 - 悬浮药丸风格 -->
+  <view class="bottom-sticky-bar">
+    <view class="button-group">
+      <view class="secondary-btn" bindtap="handleCancel">取消</view>
+      <view class="primary-btn" bindtap="handleSubmit">
+        <text>{{ formModel.id ? '保存修改' : '立即创建' }}</text>
+      </view>
+    </view>
+  </view>
+</view>

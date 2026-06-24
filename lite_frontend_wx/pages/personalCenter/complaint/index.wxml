@@ -1,0 +1,73 @@
+<navbar title="举报违规" background="#ffffff" theme="light" color="#333333" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+<view class="complaint-container" style="padding-top: {{navHeight}}px;">
+  <view class="page-header">
+    <view class="title">举报违规</view>
+    <view class="subtitle">共同维护社区安全与健康环境</view>
+  </view>
+
+  <view class="form-content">
+    <!-- 店铺信息 -->
+    <view class="form-section">
+      <view class="section-title">举报对象</view>
+      <view class="form-item readonly">
+        <view class="form-label">被举报店铺</view>
+        <view class="form-value">{{shopName}}</view>
+      </view>
+    </view>
+
+    <!-- 举报类型 -->
+    <view class="form-section">
+      <view class="section-title">选择类型</view>
+      <picker bindchange="onTypeChange" value="{{typeIndex}}" range="{{types}}" range-key="label">
+        <view class="form-item picker-item">
+          <view class="form-label">
+            <text class="required">*</text>举报类型
+          </view>
+          <view class="picker-value {{typeIndex === -1 ? 'placeholder' : ''}}">
+            {{typeIndex === -1 ? '请选择举报类型' : types[typeIndex].label}}
+            <van-icon name="arrow" color="#999" />
+          </view>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 举报内容 -->
+    <view class="form-section">
+      <view class="section-title">详细说明</view>
+      <view class="form-item no-border">
+        <textarea 
+          class="content-textarea" 
+          placeholder="请详细描述该店铺的违规行为（如赌博、售卖违禁品等），以便我们核实处理..." 
+          bindinput="onContentInput"
+          value="{{content}}"
+          maxlength="500"
+        />
+        <view class="word-count">{{content.length}}/500</view>
+      </view>
+    </view>
+
+    <!-- 图片证据 -->
+    <view class="form-section">
+      <view class="section-title">上传凭证 (可选)</view>
+      <view class="upload-container">
+        <van-uploader 
+          file-list="{{ fileList }}" 
+          max-count="3" 
+          bind:after-read="afterRead" 
+          bind:delete="deleteImage"
+          preview-size="160rpx"
+        />
+      </view>
+    </view>
+
+    <!-- 风险提示 -->
+    <view class="risk-tip">
+      <van-icon name="info-o" size="14px" />
+      <text>恶意虚假举报将扣除信用分。您的个人信息将被严格保密。</text>
+    </view>
+  </view>
+
+  <view class="form-footer">
+    <view class="btn btn-submit {{!canSubmit ? 'disabled' : ''}}" bindtap="onSubmit">提交举报</view>
+  </view>
+</view>

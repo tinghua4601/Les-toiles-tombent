@@ -1,0 +1,13 @@
+{
+  "usingComponents": {
+    "van-popup": "@vant/weapp/popup/index",
+    "van-button": "@vant/weapp/button/index",
+    "van-icon": "@vant/weapp/icon/index",
+    "timeSlot": "../../../components/timeSlot/index",
+    "navbar": "../../../components/navbar/index"
+  },
+  "navigationBarTitleText": "",
+  "navigationStyle": "custom"
+
+
+}

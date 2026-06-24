@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "model3d-viewer": "../../components/model3dViewer/index"
+  },
+  "disableScroll": true
+}

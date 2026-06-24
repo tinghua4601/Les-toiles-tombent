@@ -1,0 +1,11 @@
+{
+  "usingComponents": {
+    "timeSlot": "../../../components/timeSlot/index",
+    "chooseTime": "../../../components/chooseTime/index",
+    "van-stepper": "@vant/weapp/stepper/index",
+    "van-button": "@vant/weapp/button/index",
+    "navbar": "../../../components/navbar/index"
+  },
+  "navigationBarTitleText": "房间预订",
+  "navigationStyle": "custom"
+}

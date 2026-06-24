@@ -1,0 +1,148 @@
+<navbar title="" background="transparent" theme="light" color="#333333" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+
+<view class="history-container">
+  <view class="page-header" style="padding-top: {{navHeight + 12}}px;">
+    <view class="header-main">
+      <view class="title">保洁记录</view>
+      <view class="subtitle">记录每一处空间的焕然一新</view>
+    </view>
+
+    <!-- 筛选栏 - 采用药丸式玻璃设计 -->
+    <view class="filter-pill-bar animate-slide-up">
+      <view class="filter-plate">
+        <view class="dropdown-item">
+          <van-dropdown-menu active-color="#4285f4">
+            <van-dropdown-item wx:if="{{ shopOptions.length > 0 }}" value="{{ currentShopId }}" options="{{ shopOptions }}" bind:change="onShopChange" />
+            <van-dropdown-item value="{{ currentRoomId }}" options="{{ roomOptions }}" bind:change="onRoomChange" />
+          </van-dropdown-menu>
+        </view>
+        <view class="filter-sep"></view>
+        <view class="date-trigger" bindtap="onShowCalendar">
+          <van-icon name="calendar-o" size="32rpx" />
+          <text>{{ dateRange || '选择日期' }}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 视图切换 Tab -->
+  <view class="tab-header animate-slide-up">
+    <view class="tab-item {{activeTab === 'list' ? 'active' : ''}}" bindtap="onTabChange" data-tab="list">记录明细</view>
+    <view class="tab-item {{activeTab === 'stats' ? 'active' : ''}}" bindtap="onTabChange" data-tab="stats">统计结算</view>
+  </view>
+
+  <!-- 快捷日期选择 -->
+  <scroll-view class="quick-date-bar animate-slide-up" scroll-x="true" show-scrollbar="{{false}}" enhanced="{{true}}">
+    <view class="quick-date-item {{activeDateOption === item.value ? 'active' : ''}}" 
+          wx:for="{{dateOptions}}" 
+          wx:key="value" 
+          bindtap="onDateOptionClick" 
+          data-value="{{item.value}}">
+      {{item.label}}
+    </view>
+  </scroll-view>
+
+  <van-calendar 
+    show="{{ showCalendar }}" 
+    type="range" 
+    bind:close="onCloseCalendar" 
+    bind:confirm="onConfirmCalendar"
+    color="#4285f4"
+    allow-same-day
+  />
+
+  <!-- 统计视图 -->
+  <view class="stats-container animate-slide-up" wx:if="{{activeTab === 'stats'}}">
+    <view class="total-summary-card">
+      <view class="total-num">{{totalCleans}}</view>
+      <view class="total-label">选定期间总打扫次数 (次)</view>
+    </view>
+
+    <view class="stats-list-title">
+      <van-icon name="chart-trending-o" color="#4285f4" />
+      <text>保洁员结算统计</text>
+    </view>
+
+    <view class="stats-list" wx:if="{{statsData.length > 0}}">
+      <view class="stats-item" wx:for="{{statsData}}" wx:key="_id">
+        <view class="stats-cleaner">
+          <view class="stats-avatar">{{item.cleanerName[0]}}</view>
+          <view class="stats-name">{{item.cleanerName}}</view>
+        </view>
+        <view class="stats-value">
+          <text class="stats-count">{{item.totalCount}}</text>
+          <text class="stats-unit">次</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:else>
+      <image class="empty-img" mode="aspectFit" src="/assests/images/empty.png" />
+      <view class="empty-text">该期间暂无数据</view>
+    </view>
+  </view>
+
+  <!-- 明细列表视图 -->
+  <scroll-view 
+    wx:if="{{activeTab === 'list'}}"
+    class="record-scroll" 
+    scroll-y="true" 
+    bindscrolltolower="show"
+    enhanced="{{true}}"
+    show-scrollbar="{{false}}">
+    
+    <view class="record-list animate-slide-up" wx:if="{{records.length > 0}}">
+      <view class="record-card" wx:for="{{records}}" wx:key="id">
+        <view class="card-header">
+          <view class="room-info">
+            <view class="room-icon"><van-icon name="home-o" /></view>
+            <view class="room-name">{{item.roomName}}</view>
+          </view>
+          <view class="record-date">{{item.formattedTime}}</view>
+        </view>
+
+        <view class="cleaner-strip">
+          <view class="cleaner-avatar">{{item.cleanerName[0]}}</view>
+          <view class="cleaner-detail">
+            <view class="cleaner-name">{{item.cleanerName}}</view>
+            <view class="clean-type">常规保洁</view>
+          </view>
+        </view>
+
+        <view class="record-memo" wx:if="{{item.content}}">
+          <text>{{item.content}}</text>
+        </view>
+
+        <view class="image-grid grid-{{item.images.length === 1 ? '1' : (item.images.length === 2 || item.images.length === 4 ? '2' : '3')}}" wx:if="{{item.images && item.images.length > 0}}">
+          <image 
+            wx:for="{{item.images}}" 
+            wx:key="index"
+            wx:for-item="imgUrl"
+            src="{{imgUrl}}" 
+            class="clean-img"
+            mode="aspectFill"
+            bindtap="previewImage"
+            data-url="{{imgUrl}}"
+            data-urls="{{item.images}}"
+          />
+        </view>
+      </view>
+
+      <view class="loading-state">
+        <view class="loading-wrap" wx:if="{{isLoading}}">
+          <van-loading size="24rpx">加载中...</van-loading>
+        </view>
+        <view class="end-text" wx:elif="{{isEndFlag}}">— 每一寸整洁都被记录 —</view>
+      </view>
+    </view>
+
+    <view class="empty-state animate-slide-up" wx:else>
+      <image class="empty-img" mode="aspectFit" src="/assests/images/empty.png" />
+      <view class="empty-text">暂无保洁记录</view>
+      <view class="empty-hint">当前筛选条件下未找到相关记录</view>
+    </view>
+
+    <view class="safe-bottom-holder"></view>
+  </scroll-view>
+</view>
+

@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "cornerJumpGroup": "../../components/cornerJumpGroup/index",
+    "shopItem": "../../components/shopItem/index",
+    "van-icon": "@vant/weapp/icon/index",
+    "van-notice-bar": "@vant/weapp/notice-bar/index"
+  },
+  "navigationStyle": "custom"
+}

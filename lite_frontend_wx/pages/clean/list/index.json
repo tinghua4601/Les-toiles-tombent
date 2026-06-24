@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "cornerJumpGroup": "../../../components/cornerJumpGroup/index",
+    "van-icon": "@vant/weapp/icon/index",
+    "shopItem": "../../../components/shopItem/index"
+  },
+  "navigationBarTitleText": "我的店铺"
+}

@@ -1,0 +1,218 @@
+<wxs module="utils">
+module.exports.isHasOpen = function (timeInterval, currentTimestamp) {
+  if (!timeInterval || !timeInterval[0] || !timeInterval[1]) return false;
+  var earlyAccessTime = 5 * 60 * 1000;
+  if (timeInterval[0].timestamp - earlyAccessTime <= currentTimestamp && timeInterval[1].timestamp > currentTimestamp) {
+    return true
+  }
+  return false
+}
+module.exports.isOver30 = function (totalMinutes, timeInterval, currentTimestamp) {
+  if (!timeInterval || !timeInterval[0]) return false;
+  return totalMinutes > 30 && currentTimestamp - timeInterval[0].timestamp > 1000 * 60 * 30
+}
+module.exports.within30 = function (timeInterval, currentTimestamp) {
+  if (!timeInterval || !timeInterval[0]) return false;
+  return currentTimestamp - timeInterval[0].timestamp < 1000 * 60 * 30
+}
+module.exports.beforeTheBeginning = function (timeInterval, currentTimestamp) {
+  if (!timeInterval || !timeInterval[0]) return false;
+  return timeInterval[0].timestamp > currentTimestamp
+}
+module.exports.formatPrice = function (price) {
+  return (price / 100).toFixed(2)
+}
+module.exports.formatDuration = function (minutes) {
+  if (!minutes) return 0
+  return Math.ceil(minutes)
+}
+module.exports.getStatusLabel = function(status) {
+  var map = {
+    '-1': '待支付',
+    '0': '待开始',
+    '1': '进行中',
+    '2': '已提前结束',
+    '3': '已结束',
+    '4': '已取消',
+    '5': '超时未到'
+  }
+  return map[status + ''] || '未知状态'
+}
+module.exports.getStatusClass = function(status) {
+  if (status == -1) return 'status-pending'
+  if (status == 0) return 'status-ready'
+  if (status == 1) return 'status-active'
+  if (status == 4) return 'status-cancelled'
+  return 'status-done'
+}
+</wxs>
+
+<navbar title="我的订单" background="transparent" theme="light" color="#333333" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+
+<view class="page-container">
+  <!-- 顶部统计与搜索 -->
+  <view class="header-section" style="padding-top: {{navHeight + 10}}px;">
+    <view class="stats-row animate-slide-up">
+      <view class="stats-left">
+        <text class="stats-num">{{total}}</text>
+        <text class="stats-label">全部订单</text>
+      </view>
+      <view class="rules-btn" bindtap="toggleRules">
+        <van-icon name="info-o" size="28rpx" />
+        <text>预订规则</text>
+      </view>
+    </view>
+
+    <view class="search-filter-row animate-slide-up" style="animation-delay: 0.1s;">
+      <view class="search-pill">
+        <van-icon name="search" color="#999" size="32rpx" />
+        <input type="text" placeholder="搜索店铺或订单号" bindinput="onSearchInput" confirm-type="search" value="{{searchKeyword}}" />
+      </view>
+      <view class="filter-pill">
+        <van-dropdown-menu active-color="#0073f4">
+          <van-dropdown-item value="{{ statusFilter }}" options="{{ statusOptions }}" bind:change="onStatusChange" />
+        </van-dropdown-menu>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单列表 -->
+  <scroll-view 
+    class="order-scroll-view" 
+    scroll-y="true" 
+    bindscrolltolower="show" 
+    refresher-enabled="{{true}}" 
+    bindrefresherrefresh="onRefresh" 
+    refresher-triggered="{{isRefreshing}}"
+  >
+    <view class="list-content">
+      <!-- 订单卡片 -->
+      <view 
+        class="order-card animate-slide-up" 
+        wx:for="{{currentData}}" 
+        wx:key="id" 
+        style="animation-delay: {{index * 0.05 + 0.2}}s"
+        bindtap="handleClick" data-name="查看详情" data-item="{{item}}"
+      >
+        <view class="card-header">
+          <view class="shop-box">
+            <view class="shop-icon">🏪</view>
+            <view class="shop-info">
+              <view class="shop-name-row">
+                <text class="shop-name">{{item.shopInfo.shopName}}</text>
+                <text class="room-name">{{item.roomInfo.name}}</text>
+              </view>
+              <view class="order-no">#{{item.orderNo}}</view>
+            </view>
+          </view>
+          <view class="status-badge {{utils.getStatusClass(item.orderStatus)}}">
+            {{utils.getStatusLabel(item.orderStatus)}}
+          </view>
+        </view>
+
+        <view class="card-body">
+          <view class="info-item">
+            <view class="info-icon">📅</view>
+            <view class="info-content">
+              <view class="info-label">预订时间</view>
+              <view class="info-value">{{item.startTime}} ~ {{item.endTime}}</view>
+            </view>
+          </view>
+
+          <view class="price-row">
+            <view class="price-left">
+              <text class="duration-label">{{utils.formatDuration(item.actualEndTotalMinutes || item.totalMinutes)}}分钟</text>
+              <view wx:if="{{item.roomInfo.deviceInfo[0]}}" class="device-tag {{item.roomInfo.deviceInfo[0].online === 1 ? 'online' : 'offline'}}">
+                {{item.roomInfo.deviceInfo[0].online === 1 ? '硬件在线' : '硬件离线'}}
+              </view>
+            </view>
+            <view class="price-right">
+              <text class="currency">¥</text>
+              <text class="amount">{{item.actualEndTotalMinutes ? utils.formatPrice(item.payableAmount - item.refundAmount) : item.payableAmount}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="card-footer" wx:if="{{item.orderStatus == 0 || item.orderStatus == 1 || item.orderStatus == -1}}">
+          <view class="action-buttons" catchtap="return">
+            <!-- 取消订单 (Secondary) -->
+            <view class="secondary-btn-small" 
+                  wx:if="{{(utils.beforeTheBeginning(item.timeInterval, currentTimestamp) || utils.within30(item.timeInterval, currentTimestamp)) && item.roomInfo.deviceInfo && item.roomInfo.deviceInfo.length > 0 && item.roomInfo.deviceInfo[0].state == 0 && (item.orderStatus == 0 || item.orderStatus == -1)}}" 
+                  bindtap="handleClick" data-name="取消订单" data-item="{{item}}">
+              取消
+            </view>
+            
+            <!-- 续单 (Secondary) -->
+            <view class="secondary-btn-small" 
+                  wx:if="{{utils.isHasOpen(item.timeInterval, currentTimestamp) && item.orderStatus == 1}}" 
+                  bindtap="handleClick" data-name="续单" data-item="{{item}}">
+              续单
+            </view>
+
+            <!-- 去支付 (Primary) -->
+            <view class="primary-btn-small" wx:if="{{item.orderStatus == -1}}" bindtap="handleClick" data-name="去支付" data-item="{{item}}">
+              支付
+            </view>
+
+            <!-- 开门 (Primary) -->
+            <view class="primary-btn-small" 
+                  wx:if="{{utils.isHasOpen(item.timeInterval, currentTimestamp) && item.roomInfo.deviceInfo && item.roomInfo.deviceInfo.length > 0 && (item.orderStatus == 0 || item.orderStatus == 1)}}" 
+                  bindtap="handleClick" data-name="开门" data-item="{{item}}">
+              开门
+            </view>
+
+            <!-- 结束并结算 (Primary) -->
+            <view class="primary-btn-small warning" 
+                  wx:if="{{utils.isOver30(item.totalMinutes,item.timeInterval, currentTimestamp)&&utils.isHasOpen(item.timeInterval, currentTimestamp) && item.roomInfo.deviceInfo && item.roomInfo.deviceInfo.length > 0 && item.roomInfo.deviceInfo[0].state == 1 && item.orderStatus == 1}}" 
+                  bindtap="handleClick" data-name="结束并结算" data-item="{{item}}">
+              结算
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state animate-slide-up" wx:if="{{!currentData.length}}">
+        <view class="empty-icon">📂</view>
+        <view class="empty-text">暂无订单数据</view>
+        <view class="empty-desc">去看看有哪些心仪的房间吧</view>
+      </view>
+
+      <!-- 加载状态 -->
+      <view class="load-more" wx:if="{{currentData.length}}">
+        <text>{{isEndFlag ? '— 已经到底啦 —' : '正在加载中...'}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 续单弹窗 -->
+  <van-popup show="{{ popupShow }}" bind:close="onClose" position="bottom" round>
+    <van-picker show-toolbar title="续订时长" columns="{{ dynamicColumns }}" bind:cancel="onCancel" bind:confirm="onConfirm" />
+  </van-popup>
+
+  <!-- 规则说明弹窗 -->
+  <van-popup show="{{ rulesPopupShow }}" bind:close="toggleRules" position="bottom" round closeable>
+    <view class="rules-container">
+      <view class="rules-title">预订规则说明</view>
+      <scroll-view scroll-y class="rules-scroll">
+        <view class="rule-group">
+          <view class="rule-label">取消订单</view>
+          <view class="rule-desc">允许在订单开始前，或开始后的30分钟内（且未开门）进行取消。超时或已开门将产生违约金。</view>
+        </view>
+        <view class="rule-group">
+          <view class="rule-label">开门权限</view>
+          <view class="rule-desc">允许在订单开始前5分钟内至订单结束前使用。</view>
+        </view>
+        <view class="rule-group">
+          <view class="rule-label">提前结束</view>
+          <view class="rule-desc">使用满30分钟后允许提前结束，系统将按剩余比例自动退还金额。</view>
+        </view>
+        <view class="rule-group">
+          <view class="rule-label">自动续单</view>
+          <view class="rule-desc">如需延长使用时间，请在订单结束前点击“续单”。</view>
+        </view>
+      </scroll-view>
+      <view class="rules-close-btn" bindtap="toggleRules">我知道了</view>
+    </view>
+  </van-popup>
+</view>

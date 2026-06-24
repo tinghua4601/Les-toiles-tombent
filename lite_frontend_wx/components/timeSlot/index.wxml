@@ -1,0 +1,28 @@
+<wxs module="util">
+module.exports.selected = function(nowDate, selectedTimeSlots, val) {
+	// [[{date: 22, hour: 18}, {date: 22, hour: 19}], [{date: 22, hour: 8}, {date: 22, hour: 10}], [{date: 22, hour: 22}, {date: 23, hour: 3}]]
+	// val[0] 当前日期， val[1]时间点
+	var isHighlighted = false
+  isHighlighted = selectedTimeSlots.some(function(slot) {
+		var start = slot[0]
+		var end = slot[1]
+		if (start.date == val[0] && end.date == val[0]) {
+			if (start.hour <= end.hour) {
+				return val[1] >= start.hour && val[1] <= end.hour
+			} else {
+				return val[1] >= start.hour || val[1] <= end.hour
+			}
+		} else {
+			var v = val[1]
+			return v >= start.hour && val[0] == start.date || v <= end.hour && val[0] == end.date
+		}
+	})
+	return isHighlighted
+}
+</wxs>
+
+<view class="timeSlot">
+	<view wx:for="{{hoursList}}" class="oneParagraph {{util.selected(nowDate, selectedTimeSlots, item) && 'active'}}" wx:index="{{index}}">
+		{{item[1] == 0 && index !=0 ? '次' : item[1]}}
+	</view>
+</view>

@@ -1,0 +1,48 @@
+.role-form-container { padding: 0 16px 100px; background: #f5f5f7; min-height: 100vh; }
+.page-header { padding: 12px 0; }
+
+.form-content { display: flex; flex-direction: column; gap: 16px; }
+.form-section { background: #fff; border-radius: 14px; padding: 18px 16px; }
+.section-title { font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 12px; }
+.section-desc { font-size: 13px; color: #8e8e93; margin-bottom: 14px; margin-top: -6px; }
+.section-tip { font-size: 12px; color: #af8c3e; background: #fef9ee; padding: 10px 14px; border-radius: 10px; margin-bottom: 16px; margin-top: -6px; line-height: 1.6; }
+
+.form-item { margin-bottom: 4px; }
+.form-input { background: #f5f5f7; border-radius: 10px; padding: 12px 14px; }
+.form-input input { font-size: 15px; color: #1a1a1a; }
+
+/* 颜色选择器 */
+.color-picker { display: flex; gap: 12px; flex-wrap: wrap; }
+.color-dot { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: transform 0.2s, box-shadow 0.2s; }
+.color-dot.active { transform: scale(1.15); box-shadow: 0 2px 12px rgba(0,0,0,0.2); }
+.color-check { color: #fff; font-size: 16px; font-weight: 700; }
+
+/* 权限分组 */
+.perm-group { margin-bottom: 16px; }
+.perm-group:last-child { margin-bottom: 0; }
+.perm-group-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f0f0f5; margin-bottom: 10px; }
+.perm-group-left { display: flex; align-items: center; gap: 10px; flex: 1; }
+.perm-group-icon { font-size: 20px; }
+.perm-group-info { display: flex; flex-direction: column; }
+.perm-group-name { font-size: 15px; font-weight: 600; color: #1a1a1a; }
+.perm-group-desc { font-size: 12px; color: #8e8e93; margin-top: 2px; }
+.perm-group-toggle { font-size: 13px; color: #0A84FF; font-weight: 500; flex-shrink: 0; padding: 4px 8px; }
+
+.perm-items { display: flex; flex-direction: column; gap: 4px; padding-left: 4px; }
+.perm-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 8px; border-radius: 10px; }
+.perm-item:active { background: #f5f5f7; }
+
+/* 复选框 */
+.checkbox { width: 22px; height: 22px; border-radius: 6px; border: 2px solid #d1d1d6; display: flex; align-items: center; justify-content: center; transition: all 0.2s; flex-shrink: 0; margin-top: 1px; }
+.checkbox.checked { background: #0A84FF; border-color: #0A84FF; }
+.check-icon { color: #fff; font-size: 13px; font-weight: 700; }
+.perm-text { display: flex; flex-direction: column; flex: 1; }
+.perm-label { font-size: 15px; color: #333; font-weight: 500; }
+.perm-desc { font-size: 12px; color: #8e8e93; margin-top: 2px; line-height: 1.4; }
+
+/* 底部按钮 */
+.form-footer { position: fixed; bottom: 0; left: 0; right: 0; padding: 12px 16px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid #f0f0f0; }
+.btn-group { display: flex; gap: 12px; }
+.btn { flex: 1; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 12px; font-size: 16px; font-weight: 600; }
+.btn-cancel { background: #f5f5f7; color: #666; }
+.btn-submit { background: linear-gradient(135deg, #0A84FF, #007AFF); color: #fff; }

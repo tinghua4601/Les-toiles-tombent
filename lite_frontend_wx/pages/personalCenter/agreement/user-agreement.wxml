@@ -1,0 +1,91 @@
+<navbar title="用户协议" background="#F4F7FB" theme="light" color="#1E293B" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+<view class="agreement-container" style="padding-top: {{navHeight}}px;">
+  <view class="agreement-header">
+    <text class="agreement-title">用户协议</text>
+    <text class="agreement-subtitle">街坊Link (StreetLink) 物联网服务条款</text>
+  </view>
+
+  <scroll-view class="agreement-content" scroll-y="true">
+    <view class="section">
+      <text class="section-title">1. 服务说明</text>
+      <text class="section-content">
+        本平台“街坊Link”是由本公司运营的基于物联网（IoT）技术的无人化空间管理与智能物联服务平台。为用户提供：
+        • 无人化空间（如工作室、会议室、运动场馆等）的租赁预订。
+        • 基于云端授权的远程门禁开启与设备电源控制。
+        • 实时空间状态监测与智能传感联动服务。
+        • 线上订单管理与自助结算系统。
+      </text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">2. 账号注册与安全</text>
+      <text class="section-content">
+        2.1 用户须通过有效的手机号获取验证码进行实名关联登录。
+        2.2 您的手机号是使用远程 IoT 控制权的唯一身份凭证，因账号通过短信验证码登录，请务必妥善保管您的手机。
+        2.3 严禁将账号借予他人使用执行空间开启或设备控制操作，由此产生的安全责任由注册用户承担。
+      </text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">3. IoT 远程控制使用规范</text>
+      <text class="section-content">
+        3.1 授权机制：仅当您的预约订单处于“生效中”状态时，平台将下发对应的临时控制参数至您的设备终端。
+        3.2 控制责任：用户在点击“开门”、“开机”等关键控制按钮前，应确保现场环境安全，无未成年人或动物处于危险区域。
+        3.3 操作溯源：平台将实时记录每一条由您账号发出的控制指令（包括精准时间、地理位置及设备反馈），作为纠纷处理及安全审计的依据。
+      </text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">4. 空间预订与入场规则</text>
+      <text class="section-content">
+        4.1 用户应严格按照预约的时间段使用空间，严禁提前闯入或超时逗留。
+        4.2 超时逗留且拒不离场的，平台有权采取远程断电、物理清退等措施，并由用户承担相应的违约金及后续订单损失。
+        4.3 空间内严禁从事赌博、吸毒、暴力、色情等一切违反法律法规的活动。
+      </text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">5. 设施保护与赔偿</text>
+      <text class="section-content">
+        5.1 空间内的摄像头、网关、继电器、传感器等均为关键 IoT 设施，严禁私自遮挡、损毁、拆装或改动线路。
+        5.2 使用过程中如发现设备损坏或故障，应立即通过小程序及时上报。
+        5.3 因用户违规操作、蓄意破坏导致的设备损失及系统瘫痪，用户须按市场公允价格进行全额赔偿，且平台保留追究其法律责任的权利。
+      </text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">6. 免责声明与赔偿限额（核心风控条款）</text>
+      <text class="section-content">
+        6.1 技术局限性：本服务按“现状”提供，受限于互联网及 IoT 设备的技术局限性，平台不承诺服务 100% 持续、即时或无瑕疵。
+        6.2 间接损失免责：在任何情况下，平台均不对用户或商家因使用本服务而产生的任何间接性、偶然性、衍生性、特别性或惩罚性的损害承担责任，包括但不限于：因设备故障导致的营业收入损失、利润损失、商誉损害、数据丢失或商业中断。
+        6.3 赔偿上限：若因平台过错导致用户或商家遭受直接财产损失且必须赔偿的，各方一致同意，平台所承担的总体赔偿责任上限，不得超过该争议项下用户或商家实际向平台已支付的服务费用总额。
+        6.4 第三方链路：因电信运营、微信支付、云服务器商、商家自备网络或电力故障导致的系统延迟或控制异常，平台免于承担任何赔偿责任。
+      </text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">7. 设施保护与管理责任</text>
+      <text class="section-content">
+        7.1 商家有义务确保其店内的 IoT 网络环境（WiFi/4G）稳定，并对自有的基础配电系统安全负责。
+        7.2 空间内的摄像头、网关等设施属于核心资产，严禁私自拆装或改动，否则平台有权单方面终止服务授权且不予退费。
+      </text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">8. 联系我们</text>
+      <text class="section-content">
+        您可以通过以下方式与运营团队取得联系：
+        • 客服邮箱：project_402_link@163.com
+        • 在线客服：打开“个人中心”-“我的客服”
+        
+        本协议自 2026 年 4 月 19 日起更新生效，街坊Link (StreetLink) 平台保留最终解释权。
+      </text>
+    </view>
+  </scroll-view>
+
+  <view class="agreement-footer">
+    <view class="back-button" bindtap="goBack">
+      <text class="back-text">接受并返回</text>
+    </view>
+  </view>
+</view>

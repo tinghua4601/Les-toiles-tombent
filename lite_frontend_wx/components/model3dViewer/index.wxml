@@ -1,0 +1,19 @@
+<xr-scene bind:ready="handleReady" id="xr-scene" width="{{renderWidth}}" height="{{renderHeight}}" style="width:100%;height:100%;display:block;" bind:tap="handleTap">
+  <xr-assets bind:progress="handleProgress" bind:loaded="handleLoaded" bind:error="handleError">
+    <xr-asset-load type="gltf" asset-id="model" src="{{modelUrl}}" wx:if="{{modelUrl}}" />
+  </xr-assets>
+
+  <xr-env env-data="xr-frame-team-workspace-day" />
+
+  <xr-light type="ambient" color="1 1 1" intensity="1.8" />
+  <!-- 主光源 -->
+  <xr-light type="directional" rotation="45 45 0" color="1 1 1" intensity="2.5" />
+  <!-- 辅助背光源，照亮暗部，使颜色表现更饱满 -->
+  <xr-light type="directional" rotation="-45 -45 0" color="1 1 1" intensity="1.2" />
+
+  <!-- 3D模型 -->
+  <xr-gltf id="model-node" node-id="model-node" model="model" position="0 0 0" scale="{{scale}} {{scale}} {{scale}}" rotation="0 0 0" bind:gltf-loaded="handleGLTFLoaded" />
+
+  <!-- 相机指向模型节点，启用 HDR 渲染以配合环境贴图 -->
+  <xr-camera clear-color="0.4 0.8 0.6 1" position="{{cameraPosition}}" target="model-node" camera-orbit-control="is-lock-zoom: {{!enableZoom}}; is-lock-rotate: {{!enableRotate}}; is-lock-move: {{!enablePan}}; rotate-speed: {{rotateSpeed}}; zoom-speed: {{zoomSpeed}};" is-hdr />
+</xr-scene>

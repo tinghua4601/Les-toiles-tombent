@@ -1,0 +1,107 @@
+<navbar title="" background="transparent" theme="light" color="#333333" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+
+<view class="page-container">
+  <scroll-view class="content-scroll" scroll-y="true" style="padding-top: {{navHeight + 10}}px;">
+    
+    <!-- 顶部主卡片：店铺名称与背景 -->
+    <view class="hero-card animate-slide-up">
+      <view class="hero-bg-shape"></view>
+      <view class="hero-header">{{formModel.id ? 'EDIT SHOP' : 'ADD SHOP'}}</view>
+      <input class="hero-input" placeholder="请输入店铺名称" placeholder-class="hero-ph" data-name="shopName" value="{{ formModel.shopName }}" bindinput="bindinput" />
+      
+      <view class="hero-badge" bindtap="handleClick" data-name="选择背景图">
+        <van-icon name="photo-o" size="24rpx" style="margin-right: 8rpx;" />
+        {{ formModel.backgroundImage ? '更换背景图' : '设置背景图' }}
+      </view>
+      
+      <image wx:if="{{formModel.backgroundImage}}" class="hero-preview" mode="aspectFill" src="{{formModel.backgroundImage}}" />
+    </view>
+
+    <!-- 基本设置 -->
+    <view class="section-title animate-slide-up" style="animation-delay: 0.1s;">
+      基本设置 <text class="section-badge">Basic</text>
+    </view>
+
+    <view class="list-card animate-slide-up" style="animation-delay: 0.15s;">
+      <view class="list-row" bindtap="handleClick" data-name="选择营业状态">
+        <view class="list-label">营业状态</view>
+        <view class="list-value">
+          <text class="{{formModel.businessStatusName ? '' : 'list-ph'}}">{{formModel.businessStatusName || '请选择'}}</text>
+          <van-icon name="arrow" size="24rpx" color="#ccc" style="margin-left: 12rpx;" />
+        </view>
+      </view>
+
+      <view class="list-row" wx:if="{{formModel.businessStatus == 1 || formModel.businessStatus == 2}}">
+        <view class="list-label">预计开业</view>
+        <picker mode="date" value="{{formModel.openingTime}}" bindchange="bindDateChange">
+          <view class="list-value">
+            <text class="{{formModel.openingTime ? '' : 'list-ph'}}">{{formModel.openingTime || '请选择日期'}}</text>
+            <van-icon name="arrow" size="24rpx" color="#ccc" style="margin-left: 12rpx;" />
+          </view>
+        </picker>
+      </view>
+
+      <view class="list-row" bindtap="handleClick" data-name="选择位置">
+        <view class="list-label">地理位置</view>
+        <view class="list-value">
+          <text class="{{formModel.location.name ? '' : 'list-ph'}}">{{formModel.location.name || '在地图上选择'}}</text>
+          <van-icon name="arrow" size="24rpx" color="#ccc" style="margin-left: 12rpx;" />
+        </view>
+      </view>
+
+      <view class="list-row no-border flex-col">
+        <view class="list-label" style="margin-bottom: 20rpx;">详细地址</view>
+        <textarea class="list-area" placeholder="例如：门牌号、楼层等" data-name="detailedLocation" value="{{ formModel.detailedLocation }}" bindinput="bindinput" auto-height />
+      </view>
+    </view>
+
+    <!-- 运营参数 -->
+    <view class="section-title animate-slide-up" style="animation-delay: 0.2s;">
+      运营参数 <text class="section-badge">Operation</text>
+    </view>
+
+    <view class="list-card animate-slide-up" style="animation-delay: 0.25s;">
+      <view class="list-row">
+        <view class="list-label">保洁上班时间</view>
+        <picker mode="time" value="{{formModel.cleanerStartTime}}" bindchange="bindCleanerStartTimeChange">
+          <view class="list-value">
+            <text>{{formModel.cleanerStartTime || '08:00'}}</text>
+            <van-icon name="arrow" size="24rpx" color="#ccc" style="margin-left: 12rpx;" />
+          </view>
+        </picker>
+      </view>
+
+      <view class="list-row">
+        <view class="list-label">保洁下班时间</view>
+        <picker mode="time" value="{{formModel.cleanerEndTime}}" bindchange="bindCleanerEndTimeChange">
+          <view class="list-value">
+            <text>{{formModel.cleanerEndTime || '18:00'}}</text>
+            <van-icon name="arrow" size="24rpx" color="#ccc" style="margin-left: 12rpx;" />
+          </view>
+        </picker>
+      </view>
+
+      <view class="list-row">
+        <view class="list-label">列表描述</view>
+        <input class="list-input" placeholder="建议包含营业时间" data-name="describe" value="{{ formModel.describe }}" bindinput="bindinput" />
+      </view>
+
+      <view class="list-row no-border">
+        <view class="list-label">支付商户号</view>
+        <input class="list-input" placeholder="选填" data-name="mchId" value="{{ formModel.mchId }}" bindinput="bindinput" />
+      </view>
+    </view>
+
+    <view class="safe-bottom-holder"></view>
+  </scroll-view>
+
+  <!-- 底部固定的操作区 -->
+  <view class="bottom-sticky-bar">
+    <view class="button-group">
+      <view class="secondary-btn" bindtap="handleCancel">取消</view>
+      <view class="primary-btn" bindtap="handleSubmit">
+        <text>{{ formModel.id ? '保存修改' : '立即创建' }}</text>
+      </view>
+    </view>
+  </view>
+</view>

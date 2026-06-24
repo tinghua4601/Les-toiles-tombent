@@ -1,0 +1,94 @@
+<navbar title="" background="transparent" theme="light" color="#333333" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+
+<view class="page-container">
+  <scroll-view class="content-scroll" scroll-y="true" style="padding-top: {{navHeight + 10}}px;">
+    
+    <!-- 顶部主卡片：员工姓名 -->
+    <view class="hero-card animate-slide-up">
+      <view class="hero-bg-shape"></view>
+      <view class="hero-header">{{isEdit ? 'EDIT EMPLOYEE' : 'ADD EMPLOYEE'}}</view>
+      <input 
+        class="hero-input" 
+        placeholder="请输入员工姓名" 
+        placeholder-class="hero-ph" 
+        data-field="name" 
+        value="{{ formData.name }}" 
+        bindinput="onInputChange"
+        disabled="{{shopId}}"
+      />
+      
+      <view class="hero-badge">
+        <van-icon name="user-o" size="24rpx" style="margin-right: 8rpx;" />
+        基本信息
+      </view>
+    </view>
+
+    <!-- 基本设置 -->
+    <view class="section-title animate-slide-up" style="animation-delay: 0.1s;">
+      联系方式 <text class="section-badge">Contact</text>
+    </view>
+
+    <view class="list-card animate-slide-up" style="animation-delay: 0.15s;">
+      <view class="list-row">
+        <view class="list-label">手机号码</view>
+        <input 
+          class="list-input" 
+          placeholder="请输入手机号" 
+          type="number"
+          maxlength="11"
+          data-field="phone" 
+          value="{{ formData.phone }}" 
+          bindinput="onInputChange"
+          disabled="{{shopId}}"
+        />
+      </view>
+
+      <view class="list-row no-border flex-col">
+        <view class="list-label" style="margin-bottom: 20rpx;">备注信息</view>
+        <textarea 
+          class="list-area" 
+          placeholder="请输入备注信息（选填）" 
+          data-field="remark" 
+          value="{{ formData.remark }}" 
+          bindinput="onTextareaChange" 
+          auto-height 
+        />
+      </view>
+    </view>
+
+    <!-- 员工角色 (仅在有 shopId 时显示) -->
+    <block wx:if="{{shopId}}">
+      <view class="section-title animate-slide-up" style="animation-delay: 0.2s;">
+        员工角色 <text class="section-badge">Role</text>
+      </view>
+
+      <view class="role-grid animate-slide-up" style="animation-delay: 0.25s;">
+        <block wx:for="{{shopRoles}}" wx:key="id">
+          <view class="role-item {{formData.roleId === item.id ? 'active' : ''}}" 
+                bindtap="selectRole" 
+                data-id="{{item.id}}"
+                style="{{formData.roleId === item.id ? 'border-color:' + item.color + '; background:' + item.color + '10' : ''}}">
+            <view class="role-dot" style="background: {{item.color}}"></view>
+            <view class="role-name">{{item.name}}</view>
+            <view class="role-count">{{item.permissions.length}}项权限</view>
+          </view>
+        </block>
+        <view class="no-roles-hint" wx:if="{{shopRoles.length === 0}}">
+          暂无角色，请先创建角色
+        </view>
+      </view>
+    </block>
+
+    <view class="safe-bottom-holder"></view>
+  </scroll-view>
+
+  <!-- 底部操作区 -->
+  <view class="bottom-sticky-bar">
+    <view class="button-group">
+      <view class="secondary-btn" bindtap="onCancel">取消</view>
+      <view class="primary-btn" bindtap="onSubmit">
+        <text>{{ isEdit ? '保存修改' : '立即创建' }}</text>
+      </view>
+    </view>
+  </view>
+</view>

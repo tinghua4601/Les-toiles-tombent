@@ -1,0 +1,143 @@
+<navbar title="合作申请" background="#ffffff" theme="light" color="#333333" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+<view class="merchant-container" style="padding-top: {{navHeight}}px;">
+  <!-- 加载中状态 -->
+  <view wx:if="{{loading}}" class="status-view">
+    <van-loading size="24px" vertical>获取申请状态...</van-loading>
+  </view>
+
+  <!-- 1. 审核中状态 (Pending) -->
+  <view wx:elif="{{applyStatus === 'pending'}}" class="status-view">
+    <view class="status-card">
+      <icon type="waiting" size="64"></icon>
+      <view class="status-title">资料审核中</view>
+      <view class="status-desc">您的个人信息及营业执照已提交，我们的工作人员正在核验中。请耐心等待，或联系客服加快处理。</view>
+      <view class="info-group">
+        <view class="info-item">
+          <text class="info-label">申请时间</text>
+          <text class="info-value">{{applyTimeStr}}</text>
+        </view>
+      </view>
+      <button class="btn-refresh" bindtap="fetchStatus">刷新审核进度</button>
+    </view>
+  </view>
+
+  <!-- 2. 已通过状态 (Approved) -->
+  <view wx:elif="{{applyStatus === 'approved'}}" class="status-view">
+    <view class="status-card">
+      <icon type="success" size="64" color="#10b981"></icon>
+      <view class="status-title" style="color: #10b981;">开通成功</view>
+      <view class="status-desc">恭喜！您的合作资质已通过审核。您现在可以管理自己的店铺、房间和IoT设备了。</view>
+      <button class="btn-primary" bindtap="onBack">返回个人中心</button>
+    </view>
+  </view>
+
+  <!-- 3. 表单填写 (None 或 Rejected) -->
+  <view wx:else>
+    <!-- 页面标题 -->
+    <view class="page-header">
+      <view class="title">{{applyStatus === 'rejected' ? '重新申请合作' : '合作申请'}}</view>
+      <view class="subtitle">填写以下信息，开启您的合作之旅</view>
+      <view wx:if="{{applyStatus === 'rejected'}}" class="reject-banner">
+        <van-icon name="warning-o" />
+        <text>您之前的申请未通过，请检查资料后重新提交</text>
+      </view>
+    </view>
+
+    <!-- 表单内容 -->
+    <view class="form-content">
+      <!-- 基本信息 -->
+      <view class="form-section">
+        <view class="section-title">基本信息</view>
+        
+        <view class="form-item">
+          <view class="form-label">
+            <text class="required">*</text>
+            <text>真实姓名</text>
+          </view>
+          <view class="form-input">
+            <input 
+              type="text" 
+              placeholder="请输入真实姓名" 
+              value="{{formData.name}}"
+              bindinput="onInputChange"
+              data-field="name"
+              maxlength="20"
+            />
+          </view>
+        </view>
+
+        <view class="form-item">
+          <view class="form-label">
+            <text class="required">*</text>
+            <text>手机号</text>
+          </view>
+          <view class="form-input">
+            <input 
+              type="number" 
+              placeholder="请输入您的手机号" 
+              value="{{formData.phone}}"
+              bindinput="onInputChange"
+              data-field="phone"
+              maxlength="11"
+            />
+          </view>
+        </view>
+      </view>
+
+      <!-- 资质上传 -->
+      <view class="form-section">
+        <view class="section-title">资质信息</view>
+        <view class="section-desc">需上传真实有效的营业执照</view>
+        <view class="upload-container">
+          <van-uploader 
+            file-list="{{ fileList }}" 
+            max-count="1" 
+            bind:after-read="afterRead" 
+            bind:delete="deleteImage"
+            preview-size="160rpx"
+          />
+        </view>
+      </view>
+
+      <!-- 说明提示 -->
+      <view class="form-section tip-section">
+        <view class="tip-card">
+          <view class="tip-title">系统申请须知</view>
+          <view class="tip-desc">
+            开通门店与设备管理功能，需提交意向申请并通过资质审核。
+            请填写真实有效的意向资料并提交，或点击下方按钮联系客服沟通开通事宜。
+          </view>
+          <button class="btn-contact-service" open-type="contact">联系在线客服</button>
+        </view>
+      </view>
+
+      <!-- 协议同意 -->
+      <view class="form-section">
+        <view class="agreement-item" bindtap="toggleAgreement">
+          <view class="agreement-checkbox">
+            <van-icon 
+              name="{{agreedToTerms ? 'checked' : 'circle'}}" 
+              color="{{agreedToTerms ? '#0073f4' : '#ccc'}}"
+              size="20px"
+            />
+          </view>
+          <view class="agreement-text">
+            我已阅读并同意
+            <text class="link-text" catchtap="viewAgreement" data-type="user">《用户协议》</text>、
+            <text class="link-text" catchtap="viewAgreement" data-type="privacy">《隐私政策》</text>
+            和
+            <text class="link-text" catchtap="viewAgreement" data-type="compliance">《安全合规承诺书》</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部按钮 -->
+    <view class="form-footer">
+      <view class="btn-group">
+        <view class="btn btn-cancel" bindtap="onCancel">取消</view>
+        <view class="btn btn-submit {{canSubmit ? '' : 'btn-disabled'}}" bindtap="onSubmit">提交申请</view>
+      </view>
+    </view>
+  </view>
+</view>

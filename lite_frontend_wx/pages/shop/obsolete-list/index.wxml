@@ -1,0 +1,51 @@
+<wxs module="utils">
+module.exports.formatDistance = function (val) {
+  if (!val) return 0
+  return (val/1000).toFixed(1)
+}
+</wxs>
+<view class="customContainer">
+  <view class="header">
+    <view class="controlBox">
+      <view
+        class="tab {{index == control.active && 'activeTab'}}"
+        wx:for="{{control.structure}}" wx:key="index"
+        bindtap="handleClick"
+        data-name="tab"
+        data-index="{{index}}"
+        >{{item}}</view>
+    </view>
+  </view>
+  <scroll-view class="customContent" enhanced="{{true}}" show-scrollbar="{{false}}" scroll-y="true" bindscrolltolower="show">
+    <view class="listBox" wx:if="{{currentData.length}}">
+      <view class="item" wx:for="{{currentData}}" wx:key="index" bindtap="handleClick" data-name="item" data-item="{{item}}">
+		    <image class="bg" mode="aspectFill" wx:if="{{item.backgroundImage}}" src="{{item.backgroundImage}}" />
+        <view class="content">
+          <view class="left">
+            <view class="name">{{item.name}}</view>
+            <view class="address">地址：{{item.address}}</view>
+            <view class="businessHours">营业时间：{{item.describe}}</view>
+          </view>
+          <view class="right" catchtap="handleClick" data-name="我的"  data-item="{{item}}" wx:if="{{infoData.userId == item.userId}}">
+            <image mode="aspectFit" src="../../../assests//images/配置.png" />
+            <view class="km" wx:if="{{item.distance}}">配置</view>
+          </view>
+          <view class="right" catchtap="handleClick" data-name="导航"  data-item="{{item}}" wx:else>
+            <image mode="aspectFit" src="../../../assests//images/导航.png" />
+            <view class="km" wx:if="{{item.distance}}">{{utils.formatDistance(item.distance)}} km</view>
+          </view>
+        </view>
+      </view>
+      <!-- <view class="item" style="padding:40rpx;display:flex;justify-content:center">
+        <image style="width: 50rpx;height:50rpx" src="../../../assests/images/加.png" />
+      </view> -->
+    </view>
+    <view wx:if="{{!currentData.length && control.active !== 0}}" class="noData">暂无数据</view>
+    <view class="noData" wx:if="{{currentData.length && isEndFlag}}">
+      已全部加载
+    </view>
+  </scroll-view>
+  <view class="customFooter"></view>
+  	<!-- 通用跳转 -->
+	<cornerJumpGroup structure="{{jumpStructure}}" />
+</view>

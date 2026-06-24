@@ -1,0 +1,91 @@
+<navbar title="" background="transparent" theme="light" color="#1E293B" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+<view class="login-container">
+  <!-- 1. 液态氛围背景 (Atmosphere Background) -->
+  <view class="bg-atmosphere">
+    <view class="blob blob-1"></view>
+    <view class="blob blob-2"></view>
+    <view class="blob blob-3"></view>
+  </view>
+
+  <!-- 2. 主体装饰内容 -->
+  <view class="decor-light"></view>
+
+  <!-- 3. 登录面板 (Main Glass Panel) -->
+  <view class="form-wrapper" style="padding-top: {{navHeight}}px;">
+    <view class="glass-login-card">
+      <!-- 顶部品牌区域 -->
+      <view class="brand-section">
+        <text class="brand-brand">STREETLINK</text>
+        <view class="title-wrap">
+          <text class="login-title">欢迎登录</text>
+          <view class="login-dot"></view>
+        </view>
+        <text class="login-subtitle">开启智能门禁与空间预约体验</text>
+      </view>
+
+      <!-- 表单核心区域 -->
+      <view class="form-main">
+        <view class="input-cell">
+          <view class="label">手机号码</view>
+          <view class="input-bar">
+            <view class="icon-slot">📱</view>
+            <input 
+              class="real-input" 
+              type="number" 
+              id="phone" 
+              value="{{formModel.phone}}" 
+              placeholder="请输入11位手机号" 
+              bindinput="bindinput" 
+              placeholder-class="ph-style"
+              maxlength="11"
+            />
+          </view>
+        </view>
+
+        <view class="input-cell">
+          <view class="label">验证码</view>
+          <view class="input-bar">
+            <view class="icon-slot">🔒</view>
+            <input 
+              class="real-input" 
+              type="number" 
+              id="captcha" 
+              value="{{formModel.captcha}}" 
+              placeholder="请输入6位验证码" 
+              bindinput="bindinput"
+              placeholder-class="ph-style"
+              maxlength="6"
+            />
+            <view class="sms-trigger {{countdown > 0 ? 'active' : ''}}" bindtap="sendSmsCode">
+              <block wx:if="{{countdown > 0}}">{{countdown}}s</block>
+              <block wx:else>发送</block>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 提交按钮 -->
+      <view class="action-wrap">
+        <view class="prime-btn" bindtap="submit">
+          <text class="btn-text">登 录</text>
+          <view class="btn-glow"></view>
+        </view>
+      </view>
+
+      <view class="privacy-tip">
+        <view class="glass-cb {{isAgreed ? 'checked' : ''}}" bindtap="toggleAgree">
+          <van-icon name="success" size="12px" color="#FFF" wx:if="{{isAgreed}}" />
+        </view>
+        <text class="agree-label" bindtap="toggleAgree">我已阅读并同意</text>
+        <text class="link" bindtap="goToAgreement">《用户协议》</text>
+        <text class="and-label">和</text>
+        <text class="link" bindtap="goToPrivacy">《隐私政策》</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. 底部版权 -->
+  <view class="bottom-ver">
+    <text>POWERED BY JIACHENG IOT ENGINE</text>
+  </view>
+</view>

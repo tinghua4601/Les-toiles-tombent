@@ -1,0 +1,90 @@
+<navbar title="" background="#fff" theme="light" color="#000" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+
+<view class="page-container">
+  <!-- 顶部状态概览 (Hero Header) -->
+  <view class="hero-header-wrap" style="padding-top: {{navHeight + 10}}px;">
+    <view class="hero-card animate-slide-up">
+      <view class="hero-bg-shape"></view>
+      <view class="hero-label">MERCHANT MANAGEMENT</view>
+      <view class="hero-title">商家管理</view>
+      <view class="hero-stats">
+        <view class="stat-item">
+          <text class="stat-value">{{userTotal}}</text>
+          <text class="stat-label">已授权商家</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-value">{{loading ? '...' : userList.length}}</text>
+          <text class="stat-label">当前显示</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 粘性筛选栏 (Sticky Filter) -->
+  <view class="sticky-filter-bar animate-slide-up" style="animation-delay: 0.1s; top: {{navHeight}}px;">
+    <view class="search-box">
+      <van-search
+        value="{{ userKeyword }}"
+        placeholder="搜索商家手机号或姓名"
+        use-action-slot
+        bind:change="onSearchChange"
+        bind:search="onSearch"
+        background="transparent"
+      >
+        <view slot="action" bindtap="onSearch" class="search-btn">搜索</view>
+      </van-search>
+    </view>
+  </view>
+
+  <view class="content-scroll">
+    <view class="list-wrapper">
+      <view wx:if="{{userList.length === 0}}" class="empty-state">
+        <van-icon name="user-o" size="48px" color="#cbd5e1" />
+        <view class="empty-text">未找到相关商家数据</view>
+      </view>
+      
+      <view class="modern-card animate-slide-up" wx:for="{{userList}}" wx:key="id" style="animation-delay: {{index * 0.05}}s">
+        <view class="card-top">
+          <view class="order-badge">MEMBER</view>
+          <text class="order-no">{{item.name || item.username || '未实名'}}</text>
+          <view class="status-tag tag-success">已开通</view>
+        </view>
+        
+        <view class="card-mid">
+          <view class="info-group">
+            <view class="info-item">
+              <view class="icon-circle"><van-icon name="phone-o" /></view>
+              <view class="info-content">
+                <text class="label">绑定手机</text>
+                <text class="value highlight">{{item.phone || '未绑定'}}</text>
+              </view>
+            </view>
+            <view class="info-item">
+              <view class="icon-circle"><van-icon name="clock-o" /></view>
+              <view class="info-content">
+                <text class="label">入驻时间</text>
+                <text class="value">{{item._createdAt}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="card-bottom">
+          <view class="price-box">
+            <text class="price-label">最后活跃</text>
+            <view class="price-main">
+              <text class="date-text">{{item._updatedAt || item._createdAt}}</text>
+            </view>
+          </view>
+          <view class="action-arrow">
+            <van-icon name="arrow" color="#cbd5e1" />
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 底部占位 -->
+    <view class="safe-bottom-holder"></view>
+  </view>
+</view>

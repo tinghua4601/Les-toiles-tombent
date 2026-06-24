@@ -1,0 +1,12 @@
+{
+  "usingComponents": {
+    "navbar": "../../../components/navbar/index",
+    "van-tag": "@vant/weapp/tag/index",
+    "van-notice-bar": "@vant/weapp/notice-bar/index",
+    "van-button": "@vant/weapp/button/index",
+    "van-popup": "@vant/weapp/popup/index",
+    "van-picker": "@vant/weapp/picker/index"
+  },
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "订单详情"
+}

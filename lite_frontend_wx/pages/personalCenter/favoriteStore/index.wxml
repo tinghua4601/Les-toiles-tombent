@@ -1,0 +1,71 @@
+<navbar title="收藏店铺" background="transparent" theme="light" color="#333333" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+<view class="favorite-container">
+  <!-- 页面标题 -->
+  <view class="page-header" style="padding-top: {{navHeight + 24}}px;">
+    <view class="subtitle">共{{currentData.length}}家店铺</view>
+  </view>
+  
+  <!-- 搜索框 -->
+  <view class="search-box">
+    <view class="search-input">
+      <van-icon name="search" class="search-icon" />
+      <input type="text" placeholder="搜索店铺名称" bindinput="onSearchInput" confirm-type="search"/>
+    </view>
+  </view>
+  
+  <!-- 筛选选项 -->
+  <!-- <view class="filter-options">
+    <view class="filter-item {{activeFilter === 'all' ? 'active' : ''}}" data-filter="all" bindtap="changeFilter">
+      全部
+    </view>
+    <view class="filter-item {{activeFilter === 'nearby' ? 'active' : ''}}" data-filter="nearby" bindtap="changeFilter">
+      附近优先
+    </view>
+    <view class="filter-item {{activeFilter === 'newest' ? 'active' : ''}}" data-filter="newest" bindtap="changeFilter">
+      最新收藏
+    </view>
+  </view> -->
+  
+  <!-- 店铺列表 -->
+  <scroll-view 
+    class="shop-list" 
+    enhanced="{{true}}" 
+    show-scrollbar="{{false}}" 
+    scroll-y="true" 
+    bindscrolltolower="show"
+    refresher-enabled="{{true}}"
+    refresher-triggered="{{isRefreshing}}"
+    bindrefresherrefresh="onRefresh">
+    
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{currentData.length === 0}}">
+      <van-icon name="shop-o" size="80rpx" class="empty-icon" />
+      <view class="empty-text">暂无收藏店铺</view>
+      <view class="empty-action" bindtap="goToDiscover">去发现好店</view>
+    </view>
+    
+    <!-- 店铺列表项 -->
+    <block wx:for="{{currentData}}" wx:key="shopId">
+      <view class="shop-item-wrapper" bindtap="navigateToShopDetail" data-shop="{{item}}">
+        <view class="shop-item-container">
+          <shopItem item="{{item}}" ></shopItem>
+        </view>
+        <view class="item-actions">
+          <view class="action-btn unfavorite" catchtap="unfavoriteShop" data-id="{{item.shopId || item.id}}">
+            <van-icon name="star" class="unfavorite-icon" />
+            <text>取消收藏</text>
+          </view>
+        </view>
+      </view>
+    </block>
+    
+    <!-- 加载状态 -->
+    <view class="loading-state" wx:if="{{currentData.length > 0}}">
+      <view class="loading-text" wx:if="{{isLoading}}">
+        <van-icon name="loading" class="loading-icon" />
+        加载中...
+      </view>
+      <view class="end-text" wx:if="{{isEndFlag && !isLoading}}">— 已经到底啦 —</view>
+    </view>
+  </scroll-view>
+</view>

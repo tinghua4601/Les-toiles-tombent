@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "van-uploader": "@vant/weapp/uploader/index",
+    "van-stepper": "@vant/weapp/stepper/index",
+    "navbar": "../../../components/navbar/index",
+    "van-icon": "@vant/weapp/icon/index"
+  },
+  "navigationBarTitleText": "房间管理",
+  "navigationStyle": "custom"
+}

@@ -1,0 +1,230 @@
+<wxs module="utils">
+module.exports.isHasOpen = function (timeInterval, currentTimestamp) {
+  if (timeInterval && timeInterval[0] && timeInterval[1]) {
+    var earlyAccessTime = 5 * 60 * 1000;
+    if (timeInterval[0].timestamp - earlyAccessTime <= currentTimestamp && timeInterval[1].timestamp > currentTimestamp) {
+      return true
+    }
+  }
+  return false
+}
+module.exports.isOver30 = function (totalMinutes, timeInterval, currentTimestamp) {
+  if (timeInterval && timeInterval[0]) {
+    return totalMinutes > 30 && currentTimestamp - timeInterval[0].timestamp > 1000 * 60 * 30
+  }
+  return false
+}
+module.exports.within30 = function (timeInterval, currentTimestamp) {
+  if (timeInterval && timeInterval[0]) {
+    return currentTimestamp - timeInterval[0].timestamp < 1000 * 60 * 30
+  }
+  return false
+}
+module.exports.beforeTheBeginning = function (timeInterval, currentTimestamp) {
+  if (timeInterval && timeInterval[0]) {
+    return timeInterval[0].timestamp > currentTimestamp
+  }
+  return false
+}
+module.exports.formatPrice = function (price) {
+  return (price / 100).toFixed(2)
+}
+module.exports.formatDuration = function (minutes) {
+  if (!minutes) return 0
+  return Math.ceil(minutes)
+}
+module.exports.getStatusLabel = function(status) {
+  var map = {
+    '-1': '待支付',
+    '0': '待开始',
+    '1': '进行中',
+    '2': '已提前结束',
+    '3': '已结束',
+    '4': '已取消',
+    '5': '超时未到'
+  }
+  return map[status + ''] || '未知状态'
+}
+module.exports.getStatusClass = function(status) {
+  if (status == -1) return 'status-pending'
+  if (status == 0) return 'status-ready'
+  if (status == 1) return 'status-active'
+  if (status == 4) return 'status-cancelled'
+  return 'status-done'
+}
+</wxs>
+
+<navbar title="订单详情" background="transparent" theme="light" color="#333333" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+
+<view class="page-container">
+  <scroll-view class="content-scroll" scroll-y="true" style="padding-top: {{navHeight + 12}}px;">
+    
+    <!-- 顶部状态主卡片 -->
+    <view class="hero-card animate-slide-up {{utils.getStatusClass(currentData.orderStatus)}}">
+      <view class="hero-bg-shape"></view>
+      <view class="hero-header">ORDER STATUS</view>
+      <view class="hero-title">{{utils.getStatusLabel(currentData.orderStatus)}}</view>
+      
+      <view class="hero-info-grid">
+        <view class="hero-info-item" bindtap="goToShop">
+          <view class="hero-info-label">店铺名称</view>
+          <view class="hero-info-value">{{currentData.shopInfo.shopName}}</view>
+        </view>
+        <view class="hero-info-item" bindtap="goToRoom">
+          <view class="hero-info-label">房间名称</view>
+          <view class="hero-info-value">{{currentData.roomInfo.name}}</view>
+        </view>
+      </view>
+
+      <view class="hero-badge">
+        订单号：{{currentData.orderNo}}
+      </view>
+    </view>
+
+    <!-- 续单信息 -->
+    <block wx:if="{{currentData.renewals && currentData.renewals.length}}">
+      <view class="section-title animate-slide-up" style="animation-delay: 0.1s;">
+        续单记录 <text class="section-badge">{{currentData.renewals.length}}次</text>
+      </view>
+      <view class="list-card animate-slide-up" style="animation-delay: 0.15s;">
+        <view wx:for="{{currentData.renewals}}" wx:key="index" class="list-row {{index === currentData.renewals.length - 1 ? 'no-border' : ''}}">
+          <view class="renewal-info">
+            <view class="list-label">{{item.timeInterval[0].time}} - {{item.timeInterval[1].time}}</view>
+            <view class="list-sub-label">{{item.addedMinutes}}分钟</view>
+          </view>
+          <view class="list-value highlight">¥{{item.addedFee}}</view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 订单时间 -->
+    <view class="section-title animate-slide-up" style="animation-delay: 0.2s;">
+      预订信息 <text class="section-badge">Schedule</text>
+    </view>
+    <view class="list-card animate-slide-up" style="animation-delay: 0.25s;">
+      <view class="list-row">
+        <view class="list-label">开始时间</view>
+        <view class="list-value">{{currentData.timeInterval[0].time}}</view>
+      </view>
+      <view class="list-row">
+        <view class="list-label">结束时间</view>
+        <view class="list-value">{{currentData.timeInterval[1].time}}</view>
+      </view>
+      <view class="list-row no-border" wx:if="{{currentData.totalMinutes}}">
+        <view class="list-label">计划时长</view>
+        <view class="list-value theme-color">{{currentData.totalMinutes}}分钟</view>
+      </view>
+    </view>
+
+    <!-- 付款明细 -->
+    <view class="section-title animate-slide-up" style="animation-delay: 0.3s;">
+      付款明细 <text class="section-badge">Payment</text>
+    </view>
+    <view class="list-card animate-slide-up" style="animation-delay: 0.35s;">
+      <view class="list-row">
+        <view class="list-label">桌费单价</view>
+        <view class="list-value">￥{{currentData.roomInfo.hourlyWage}}/小时</view>
+      </view>
+      <view class="list-row">
+        <view class="list-label">原价</view>
+        <view class="list-value">￥{{currentData.originalAmount}}</view>
+      </view>
+      <view class="list-row" wx:if="{{currentData.roomInfo.discountRate != 1}}">
+        <view class="list-label">折扣</view>
+        <view class="list-value discount-color">{{currentData.roomInfo.discountRate*100}}折</view>
+      </view>
+      <view class="list-row no-border">
+        <view class="list-label">实际付款</view>
+        <view class="list-value total-price">￥{{currentData.payableAmount}}</view>
+      </view>
+    </view>
+
+    <!-- 结算/退款信息 -->
+    <block wx:if="{{currentData.actualEndTotalMinutes || currentData.orderStatus == 4 || currentData.refundAmount > 0}}">
+      <view class="section-title animate-slide-up" style="animation-delay: 0.4s;">
+        结算信息 <text class="section-badge">{{currentData.orderStatus == 4 ? 'Cancelled' : 'Settlement'}}</text>
+      </view>
+      <view class="list-card animate-slide-up" style="animation-delay: 0.45s;">
+        <block wx:if="{{currentData.actualEndTotalMinutes}}">
+          <view class="list-row">
+            <view class="list-label">结算时间</view>
+            <view class="list-value">{{currentData.actualEndInterval[1].time}}</view>
+          </view>
+          <view class="list-row">
+            <view class="list-label">实际时长</view>
+            <view class="list-value">{{utils.formatDuration(currentData.actualEndTotalMinutes)}}分钟</view>
+          </view>
+          <view class="list-row no-border">
+            <view class="list-label">退款金额</view>
+            <view class="list-value refund-color">￥{{currentData.refundAmount}}</view>
+          </view>
+        </block>
+        <block wx:elif="{{currentData.orderStatus == 4}}">
+          <view class="list-row">
+            <view class="list-label">取消时间</view>
+            <view class="list-value">{{currentData.cancelTime ? currentData.cancelTime.time : '已取消'}}</view>
+          </view>
+          <view class="list-row no-border" wx:if="{{currentData.refundAmount > 0}}">
+            <view class="list-label">已退款</view>
+            <view class="list-value refund-color">￥{{currentData.refundAmount}}</view>
+          </view>
+        </block>
+        <block wx:else>
+          <view class="list-row no-border" wx:if="{{currentData.refundAmount > 0}}">
+            <view class="list-label">已退款</view>
+            <view class="list-value refund-color">￥{{currentData.refundAmount}}</view>
+          </view>
+        </block>
+      </view>
+    </block>
+
+    <!-- 底部占位 -->
+    <view class="safe-bottom-holder"></view>
+  </scroll-view>
+
+  <!-- 底部固定的操作区 -->
+  <view class="bottom-sticky-bar" wx:if="{{currentData.orderStatus == 0 || currentData.orderStatus == 1 || currentData.orderStatus == -1}}">
+    <view class="button-group">
+      <!-- 取消订单 (Secondary) -->
+      <view class="secondary-btn" 
+            wx:if="{{(utils.beforeTheBeginning(currentData.timeInterval, currentTimestamp) || utils.within30(currentData.timeInterval, currentTimestamp)) && currentData.roomInfo.deviceInfo && currentData.roomInfo.deviceInfo.length > 0 && currentData.roomInfo.deviceInfo[0].state == 0 && (currentData.orderStatus == 0 || currentData.orderStatus == -1)}}" 
+            bindtap="handleClick" data-name="取消订单" data-item="{{currentData}}">
+        取消订单
+      </view>
+      
+      <!-- 续单 (Secondary) -->
+      <view class="secondary-btn" 
+            wx:if="{{utils.isHasOpen(currentData.timeInterval, currentTimestamp) && currentData.orderStatus == 1}}" 
+            bindtap="handleClick" data-name="续单" data-item="{{currentData}}">
+        续单
+      </view>
+
+      <!-- 主要操作按钮 (Primary) -->
+      
+      <!-- 去支付 -->
+      <view class="primary-btn" wx:if="{{currentData.orderStatus == -1}}" bindtap="handleClick" data-name="去支付" data-item="{{currentData}}">
+        立即支付
+      </view>
+
+      <!-- 开门 -->
+      <view class="primary-btn" 
+            wx:if="{{utils.isHasOpen(currentData.timeInterval, currentTimestamp) && currentData.roomInfo.deviceInfo && currentData.roomInfo.deviceInfo.length > 0 && (currentData.orderStatus == 0 || currentData.orderStatus == 1)}}" 
+            bindtap="handleClick" data-name="开门" data-item="{{currentData}}">
+        <van-icon name="lock" style="margin-right: 8rpx;" /> 开门
+      </view>
+
+      <!-- 结束并结算 -->
+      <view class="primary-btn" 
+            style="background: rgba(255, 107, 53, 0.7); color: #fff;"
+            wx:if="{{utils.isOver30(currentData.totalMinutes,currentData.timeInterval, currentTimestamp)&&utils.isHasOpen(currentData.timeInterval, currentTimestamp) && currentData.roomInfo.deviceInfo && currentData.roomInfo.deviceInfo.length > 0 && currentData.roomInfo.deviceInfo[0].state == 1 && currentData.orderStatus == 1}}" 
+            bindtap="handleClick" data-name="结束并结算" data-item="{{currentData}}">
+        结束结算
+      </view>
+    </view>
+  </view>
+
+  <!-- 续单弹窗 -->
+  <van-popup show="{{ popupShow }}" bind:close="onClose" position="bottom" round>
+    <van-picker show-toolbar title="续订时长" columns="{{ dynamicColumns }}" bind:cancel="onCancel" bind:confirm="onConfirm" />
+  </van-popup>
+</view>

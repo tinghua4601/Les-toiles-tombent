@@ -1,0 +1,93 @@
+<wxs module="utils">
+module.exports = {
+  includes: function(arr, val) {
+    if (!arr || !arr.length) return false;
+    return arr.indexOf(val) > -1;
+  }
+}
+</wxs>
+<navbar title="{{isEdit ? '编辑角色' : '创建角色'}}" background="transparent" theme="light" color="#333333" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+<view class="role-form-container">
+  <view class="page-header" style="padding-top: {{navHeight}}px;"></view>
+
+  <view class="form-content">
+    <!-- 角色名称 -->
+    <view class="form-section">
+      <view class="section-title">角色名称</view>
+      <view class="form-item">
+        <view class="form-input">
+          <input 
+            type="text" 
+            placeholder="如：前台、保洁、收银" 
+            value="{{formData.name}}"
+            bindinput="onInputName"
+            maxlength="20"
+          />
+        </view>
+      </view>
+    </view>
+
+    <!-- 标签颜色 -->
+    <view class="form-section">
+      <view class="section-title">标签颜色</view>
+      <view class="color-picker">
+        <view 
+          class="color-dot {{formData.color === item ? 'active' : ''}}" 
+          wx:for="{{colorOptions}}" 
+          wx:key="*this"
+          style="background: {{item}};"
+          bindtap="onSelectColor"
+          data-color="{{item}}"
+        >
+          <text wx:if="{{formData.color === item}}" class="color-check">✓</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 权限配置 -->
+    <view class="form-section">
+      <view class="section-title">权限配置</view>
+      <view class="section-desc">勾选该角色可以使用的功能，未勾选的功能对员工不可见</view>
+      <view class="section-tip">💡 店铺设置、角色管理、创建/删除房间等经营决策由商家直接操作，不在此配置</view>
+
+      <view class="perm-group" wx:for="{{permissionGroups}}" wx:key="name" wx:for-index="groupIndex">
+        <view class="perm-group-header" bindtap="onToggleGroup" data-index="{{groupIndex}}">
+          <view class="perm-group-left">
+            <text class="perm-group-icon">{{item.icon}}</text>
+            <view class="perm-group-info">
+              <text class="perm-group-name">{{item.name}}</text>
+              <text class="perm-group-desc" wx:if="{{item.desc}}">{{item.desc}}</text>
+            </view>
+          </view>
+          <text class="perm-group-toggle">全选</text>
+        </view>
+        <view class="perm-items">
+          <view 
+            class="perm-item" 
+            wx:for="{{item.items}}" 
+            wx:for-item="perm" 
+            wx:key="key"
+            bindtap="onTogglePermission"
+            data-key="{{perm.key}}"
+          >
+            <view class="checkbox {{utils.includes(formData.permissions, perm.key) ? 'checked' : ''}}">
+              <text wx:if="{{utils.includes(formData.permissions, perm.key)}}" class="check-icon">✓</text>
+            </view>
+            <view class="perm-text">
+              <text class="perm-label">{{perm.label}}</text>
+              <text class="perm-desc" wx:if="{{perm.desc}}">{{perm.desc}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="form-footer">
+    <view class="btn-group">
+      <view class="btn btn-cancel" bindtap="onCancel">取消</view>
+      <view class="btn btn-submit" bindtap="onSubmit">{{isEdit ? '保存修改' : '创建角色'}}</view>
+    </view>
+  </view>
+</view>

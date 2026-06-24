@@ -1,0 +1,96 @@
+<navbar title="" background="#fff" theme="light" color="#000" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+
+<view class="page-container">
+  <!-- 顶部设计 (Hero Header) -->
+  <view class="hero-header-wrap" style="padding-top: {{navHeight + 10}}px;">
+    <view class="hero-card animate-slide-up">
+      <view class="hero-bg-shape"></view>
+      <view class="hero-label">SYSTEM GOVERNANCE</view>
+      <view class="hero-title">全局配置管理</view>
+      <view class="hero-desc">配置平台全局参数、公告及基础信息</view>
+    </view>
+  </view>
+
+  <view class="content-scroll">
+    <!-- 公告设置 -->
+    <view class="settings-section animate-slide-up" style="animation-delay: 0.1s;">
+      <view class="section-title">
+        <van-icon name="bullhorn-o" class="title-icon" />
+        <text>平台公告发布</text>
+      </view>
+      <view class="settings-group card-box">
+        <van-cell title="启用公告展示" border="{{false}}" center>
+          <van-switch checked="{{ config.showAnnouncement }}" bind:change="onSwitchChange" data-key="showAnnouncement" size="24px" active-color="#4f46e5" />
+        </van-cell>
+        <view class="field-wrap">
+          <van-field
+            value="{{ config.announcement }}"
+            type="textarea"
+            placeholder="请输入公告内容，展示在小程序首页..."
+            autosize
+            border="{{ false }}"
+            bind:change="onFieldChange"
+            data-key="announcement"
+          />
+        </view>
+      </view>
+    </view>
+
+    <!-- 基础信息 -->
+    <view class="settings-section animate-slide-up" style="animation-delay: 0.2s;">
+      <view class="section-title">
+        <van-icon name="setting-o" class="title-icon" />
+        <text>基础信息配置</text>
+      </view>
+      <view class="settings-group card-box">
+        <van-field
+          label="平台名称"
+          value="{{ config.platformName }}"
+          placeholder="请输入平台名称"
+          input-align="right"
+          bind:change="onFieldChange"
+          data-key="platformName"
+        />
+        <van-field
+          label="客服电话"
+          value="{{ config.servicePhone }}"
+          placeholder="请输入联系电话"
+          input-align="right"
+          bind:change="onFieldChange"
+          data-key="servicePhone"
+        />
+        <van-cell title="允许新商家入驻" border="{{false}}" center>
+          <van-switch checked="{{ config.allowNewMerchant }}" bind:change="onSwitchChange" data-key="allowNewMerchant" size="24px" active-color="#4f46e5" />
+        </van-cell>
+      </view>
+    </view>
+
+    <!-- 平台简介 -->
+    <view class="settings-section animate-slide-up" style="animation-delay: 0.3s;">
+      <view class="section-title">
+        <van-icon name="info-o" class="title-icon" />
+        <text>关于我们/平台简介</text>
+      </view>
+      <view class="settings-group card-box">
+        <view class="field-wrap">
+          <van-field
+            value="{{ config.aboutUs }}"
+            type="textarea"
+            placeholder="请输入平台简介内容..."
+            autosize
+            border="{{ false }}"
+            bind:change="onFieldChange"
+            data-key="aboutUs"
+          />
+        </view>
+      </view>
+    </view>
+
+    <view class="footer-action animate-slide-up" style="animation-delay: 0.4s;">
+      <view class="btn-save" bindtap="saveSettings">保存全局配置</view>
+    </view>
+
+    <!-- 底部占位 -->
+    <view class="safe-bottom-holder"></view>
+  </view>
+</view>

@@ -1,0 +1,185 @@
+<navbar title="" background="transparent" color="#ffffff" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+
+<view class="page-container">
+  <!-- 店铺头部信息 -->
+  <view class="shop-header">
+    <view class="shop-banner">
+      <image mode="aspectFill" class="banner-image" src="{{currentData.content.backgroundImage}}" />
+      <view class="banner-overlay">
+        <view class="shop-title-group">
+          <view class="shop-title">{{currentData.content.shopName}}</view>
+          <view class="address-row" bindtap="handleClick" data-name="导航">
+            <text class="address-icon">📍</text>
+            <text class="address-text">{{currentData.content.address}}</text>
+          </view>
+        </view>
+        <view class="shop-status-badge">
+          <text>{{staffRoleName}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 快捷功能区（按权限动态生成） -->
+    <view class="action-grid" wx:if="{{quickActions.length > 0}}">
+      <view class="grid-item" bindtap="handleClick" data-name="电话">
+        <view class="grid-icon phone"><text>📞</text></view>
+        <view class="grid-label">联系店铺</view>
+      </view>
+      <view class="grid-item" bindtap="handleClick" data-name="导航">
+        <view class="grid-icon nav"><text>🧭</text></view>
+        <view class="grid-label">地图导航</view>
+      </view>
+      <view class="grid-item" wx:for="{{quickActions}}" wx:key="action" bindtap="handleClick" data-name="{{item.action}}">
+        <view class="grid-icon"><text>{{item.icon}}</text></view>
+        <view class="grid-label">{{item.label}}</view>
+      </view>
+    </view>
+
+    <!-- 无额外权限时的简洁功能区 -->
+    <view class="action-grid" wx:else>
+      <view class="grid-item" bindtap="handleClick" data-name="电话">
+        <view class="grid-icon phone"><text>📞</text></view>
+        <view class="grid-label">联系店铺</view>
+      </view>
+      <view class="grid-item" bindtap="handleClick" data-name="导航">
+        <view class="grid-icon nav"><text>🧭</text></view>
+        <view class="grid-label">地图导航</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 房间列表 -->
+  <view class="rooms-section">
+    <view class="section-header">
+      <view class="header-left">
+        <!-- 视图切换标签 -->
+        <view class="view-tabs">
+          <view class="tab {{roomViewMode === 'all' ? 'active' : ''}}" bindtap="switchRoomView" data-mode="all">
+            全部房间
+          </view>
+          <view wx:if="{{authFlags.canClean}}" class="tab {{roomViewMode === 'clean' ? 'active' : ''}}" bindtap="switchRoomView" data-mode="clean">
+            待保洁
+          </view>
+        </view>
+        <view class="section-badge">{{roomList.length}}</view>
+      </view>
+      <view class="header-right" bindtap="onRefresh">
+        <van-icon name="replay" size="32rpx" />
+        <text>刷新</text>
+      </view>
+    </view>
+    
+    <scroll-view class="rooms-scroll" scroll-y="true" bindscrolltolower="show">
+      <view class="room-card animate-slide-up" wx:for="{{roomList}}" wx:key="id" style="animation-delay: {{index * 0.1}}s">
+        <view class="room-main">
+          <view class="room-image-wrap">
+            <image mode="aspectFill" wx:if="{{item.images[0]}}" class="room-image" src="{{item.images[0].url}}" />
+            <view wx:else class="room-image-placeholder">🏠</view>
+          </view>
+          <view class="room-info-content">
+            <view class="room-name-row">
+              <text class="room-name">{{item.name}}</text>
+              <view wx:if="{{item.cleanStatus === 1}}" class="clean-tag">待保洁</view>
+            </view>
+            <view class="room-desc">{{item.info || '暂无描述'}}</view>
+            <view class="room-price" wx:if="{{roomViewMode === 'all'}}">
+              <text class="price-unit">¥</text>
+              <text class="price-val">{{item.hourlyWage}}</text>
+              <text class="price-label">/小时</text>
+            </view>
+            
+            <view class="device-status-row">
+              <view class="status-item {{item.onlineCount > 0 ? 'online' : 'offline'}}">
+                <view class="dot"></view>
+                <text>{{item.onlineCount > 0 ? '设备在线' : '设备离线'}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 操作按钮组（按权限动态显隐） -->
+        <view class="room-actions">
+          <view wx:if="{{authFlags.canOpenDoor}}" class="action-btn open" bindtap="handleClick" data-name="开门" data-item="{{item}}">
+            <van-icon name="points" />
+            <text>开门</text>
+          </view>
+          <view wx:if="{{authFlags.canPowerOff}}" class="action-btn close" bindtap="handleClick" data-name="关门" data-item="{{item}}">
+            <van-icon name="close" />
+            <text>关门</text>
+          </view>
+          <view wx:if="{{authFlags.canClean && item.cleanStatus === 1}}" class="action-btn clean" bindtap="handleClick" data-name="打扫" data-item="{{item}}">
+            <van-icon name="edit" />
+            <text>完成打扫</text>
+          </view>
+          <view wx:if="{{authFlags.canEditRoom}}" class="action-btn edit" bindtap="handleClick" data-name="编辑房间" data-item="{{item}}">
+            <van-icon name="edit" />
+            <text>编辑</text>
+          </view>
+          <view wx:if="{{authFlags.canViewHistory}}" class="action-btn history" bindtap="handleClick" data-name="记录" data-item="{{item}}">
+            <van-icon name="description" />
+            <text>历史</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="empty-state" wx:if="{{!roomList.length && !isLoading}}">
+        <view class="empty-icon">{{roomViewMode === 'clean' ? '✨' : '🏠'}}</view>
+        <view class="empty-text">{{roomViewMode === 'clean' ? '当前店铺所有房间已完成保洁' : '暂无房间数据'}}</view>
+      </view>
+      
+      <view class="loading-more" wx:if="{{isLoading}}">
+        <van-loading size="24px">正在加载...</van-loading>
+      </view>
+      
+      <view class="safe-bottom"></view>
+    </scroll-view>
+  </view>
+
+  <!-- 打扫记录弹窗 -->
+  <van-popup show="{{ cleanPopupShow }}" round position="bottom" custom-style="background: #f8fafc; border-radius: 40rpx 40rpx 0 0;" bind:close="onCleanPopupClose">
+    <view class="modal-wrapper">
+      <view class="modal-header">
+        <view class="modal-title-box">
+          <view class="modal-title">提交保洁记录</view>
+          <view class="modal-subtitle">{{currentCleanItem.name}}</view>
+        </view>
+        <view class="modal-close" bindtap="onCleanPopupClose">
+          <van-icon name="cross" />
+        </view>
+      </view>
+      
+      <view class="modal-body">
+        <view class="input-section">
+          <view class="input-label">备注信息</view>
+          <van-field
+            value="{{ cleanContent }}"
+            type="textarea"
+            placeholder="请输入本次打扫的详细情况..."
+            autosize="{{ {minHeight: 100} }}"
+            border="{{ false }}"
+            bind:change="onCleanContentChange"
+            custom-style="background: #ffffff; border-radius: 20rpx; padding: 24rpx;"
+          />
+        </view>
+        
+        <view class="upload-section">
+          <view class="input-label">打扫照片 <text class="label-tip">(可选)</text></view>
+          <van-uploader 
+            file-list="{{ fileList }}" 
+            bind:after-read="afterRead" 
+            bind:delete="deleteImg"
+            max-count="4"
+            preview-size="160rpx"
+          />
+        </view>
+      </view>
+      
+      <view class="modal-footer">
+        <view class="btn-group">
+          <view class="secondary-btn" bindtap="onCleanPopupClose">取消</view>
+          <view class="primary-btn" bindtap="submitCleanRecord">确认提交</view>
+        </view>
+      </view>
+    </view>
+  </van-popup>
+</view>

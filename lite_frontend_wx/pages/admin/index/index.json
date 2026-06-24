@@ -1,0 +1,14 @@
+{
+  "navigationBarTitleText": "超级管理后台",
+  "navigationBarBackgroundColor": "#059669",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "van-icon": "@vant/weapp/icon/index",
+    "van-tab": "@vant/weapp/tab/index",
+    "van-tabs": "@vant/weapp/tabs/index",
+    "van-button": "@vant/weapp/button/index",
+    "van-search": "@vant/weapp/search/index",
+    "navbar": "/components/navbar/index"
+  },
+  "navigationStyle": "custom"
+}

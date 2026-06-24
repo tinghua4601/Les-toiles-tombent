@@ -1,0 +1,173 @@
+/* 协议页面通用样式 */
+.agreement-container,
+.privacy-container {
+  min-height: 100vh;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 头部样式 */
+.agreement-header,
+.privacy-header {
+  background: linear-gradient(135deg, #0073f4 0%, #4da6ff 100%);
+  padding: 60rpx 40rpx 40rpx;
+  text-align: center;
+  color: white;
+}
+
+.agreement-title,
+.privacy-title {
+  font-size: 44rpx;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+}
+
+.agreement-subtitle,
+.privacy-subtitle {
+  font-size: 28rpx;
+  opacity: 0.9;
+}
+
+/* 内容区域 */
+.agreement-content,
+.privacy-content {
+  flex: 1;
+  padding: 40rpx;
+  background: white;
+  margin: 20rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 115, 244, 0.1);
+}
+
+/* 章节样式 */
+.section {
+  margin-bottom: 40rpx;
+  padding-bottom: 30rpx;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.section-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #0073f4;
+  margin-bottom: 20rpx;
+  padding-left: 20rpx;
+  border-left: 4rpx solid #0073f4;
+}
+
+.section-content {
+  display: block;
+  font-size: 28rpx;
+  line-height: 1.8;
+  color: #334155;
+  text-align: justify;
+  padding: 0 10rpx;
+}
+
+/* 底部按钮 */
+.agreement-footer,
+.privacy-footer {
+  padding: 30rpx 40rpx;
+  background: white;
+  border-top: 1rpx solid #e2e8f0;
+}
+
+.back-button {
+  background: linear-gradient(135deg, #0073f4 0%, #4da6ff 100%);
+  border-radius: 50rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 25rpx rgba(0, 115, 244, 0.3);
+  transition: all 0.3s ease;
+}
+
+.back-button:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 12rpx rgba(0, 115, 244, 0.3);
+}
+
+.back-text {
+  color: white;
+  font-size: 30rpx;
+  font-weight: bold;
+}
+
+/* 滚动条样式优化 */
+::-webkit-scrollbar {
+  width: 6rpx;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 3rpx;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3rpx;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* 响应式调整 */
+@media (max-width: 750rpx) {
+  .agreement-header,
+  .privacy-header {
+    padding: 50rpx 30rpx 30rpx;
+  }
+  
+  .agreement-title,
+  .privacy-title {
+    font-size: 38rpx;
+  }
+  
+  .agreement-subtitle,
+  .privacy-subtitle {
+    font-size: 26rpx;
+  }
+  
+  .agreement-content,
+  .privacy-content {
+    padding: 30rpx;
+    margin: 15rpx;
+  }
+  
+  .section {
+    margin-bottom: 30rpx;
+    padding-bottom: 20rpx;
+  }
+  
+  .section-title {
+    font-size: 30rpx;
+    margin-bottom: 15rpx;
+  }
+  
+  .section-content {
+    font-size: 26rpx;
+    line-height: 1.7;
+  }
+  
+  .agreement-footer,
+  .privacy-footer {
+    padding: 25rpx 30rpx;
+  }
+  
+  .back-button {
+    height: 70rpx;
+  }
+  
+  .back-text {
+    font-size: 28rpx;
+  }
+}

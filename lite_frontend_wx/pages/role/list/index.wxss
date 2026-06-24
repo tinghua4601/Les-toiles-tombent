@@ -1,0 +1,206 @@
+.role-list-container {
+  min-height: 100vh;
+  background: #f2f4f7;
+  padding: 0 32rpx;
+  position: relative;
+}
+
+/* ---------------- 页面头部 ---------------- */
+.page-header {
+  margin-bottom: 40rpx;
+}
+
+.header-main {
+  padding: 20rpx 0;
+}
+
+.title {
+  font-size: 56rpx;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -1rpx;
+  margin-bottom: 8rpx;
+}
+
+.subtitle {
+  font-size: 28rpx;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+/* ---------------- 角色卡片 ---------------- */
+.role-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+}
+
+.role-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 48rpx;
+  padding: 40rpx;
+  box-shadow: 0 12rpx 40rpx rgba(0, 0, 0, 0.03);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2rpx solid rgba(255, 255, 255, 0.8);
+}
+
+.role-card:active {
+  transform: scale(0.985);
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.02);
+}
+
+.role-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.role-identity-badge {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 32rpx;
+  border-radius: 24rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.role-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+}
+
+.role-perm-summary {
+  display: flex;
+  align-items: baseline;
+  gap: 4rpx;
+}
+
+.perm-count {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #111827;
+  font-family: 'Outfit', sans-serif;
+}
+
+.perm-unit {
+  font-size: 24rpx;
+  color: #9ca3af;
+  font-weight: 600;
+}
+
+.role-perms-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 40rpx;
+  min-height: 44rpx;
+}
+
+.perm-pill {
+  font-size: 22rpx;
+  color: #6b7280;
+  background: #f9fafb;
+  padding: 6rpx 16rpx;
+  border-radius: 10rpx;
+  font-weight: 500;
+  border: 1rpx solid #f3f4f6;
+}
+
+.perm-empty {
+  font-size: 24rpx;
+  color: #9ca3af;
+  font-style: italic;
+}
+
+.role-card-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 32rpx;
+  border-top: 1rpx solid #f3f4f6;
+  padding-top: 32rpx;
+}
+
+.footer-action {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #6b7280;
+  transition: all 0.2s;
+}
+
+.footer-action van-icon {
+  font-size: 30rpx;
+}
+
+.footer-action.edit {
+  color: #3b82f6;
+}
+
+.footer-action.delete {
+  color: #ef4444;
+}
+
+.footer-action:active {
+  opacity: 0.6;
+  transform: scale(0.95);
+}
+
+/* ---------------- 空状态 ---------------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.empty-img {
+  width: 320rpx;
+  height: 320rpx;
+  margin-bottom: 40rpx;
+  opacity: 0.8;
+}
+
+.empty-text {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 12rpx;
+}
+
+.empty-hint {
+  font-size: 26rpx;
+  color: #9ca3af;
+  text-align: center;
+  padding: 0 80rpx;
+}
+
+.main-action-btn {
+  flex: 1;
+  width: auto !important;
+  color: #111827 !important;
+  background: rgba(255, 255, 255, 0.6) !important;
+  border: 2rpx solid rgba(255, 255, 255, 0.9) !important;
+}
+
+/* ---------------- 动画 ---------------- */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.safe-bottom-holder {
+  height: calc(180rpx + env(safe-area-inset-bottom));
+}

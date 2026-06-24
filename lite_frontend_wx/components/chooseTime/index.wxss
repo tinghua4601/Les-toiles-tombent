@@ -1,0 +1,248 @@
+/* 时间选择器容器 */
+.timePickerContainer {
+  width: 100%;
+}
+
+/* 时间显示区域 */
+.timeDisplay {
+  padding: 20rpx 32rpx;
+  background: linear-gradient(135deg, #0073f4 0%, #005bb5 100%);
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  box-shadow: 0 4rpx 16rpx rgba(0, 115, 244, 0.3);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  min-height: 80rpx;
+}
+
+.timeDisplay:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 8rpx rgba(0, 115, 244, 0.4);
+}
+
+.timeValue {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.timeIcon {
+  font-size: 28rpx;
+  opacity: 0.9;
+}
+
+/* 弹窗容器 */
+.popupContainer {
+  background: white;
+  border-radius: 32rpx 32rpx 0 0;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 弹窗头部 */
+.popupHeader {
+  padding: 40rpx 40rpx 32rpx 40rpx;
+  text-align: center;
+  border-bottom: 2rpx solid #f0f2f5;
+  background: linear-gradient(135deg, #f8f9ff 0%, #e6f3ff 100%);
+}
+
+.popupTitle {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.popupSubtitle {
+  font-size: 26rpx;
+  color: #666;
+}
+
+/* 时间网格 */
+.timeGrid {
+  flex: 1;
+  padding: 32rpx;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20rpx;
+  max-height: 500rpx;
+  overflow-y: auto;
+}
+
+/* 时间槽 */
+.timeSlot {
+  background: white;
+  border: 2rpx solid #e9ecef;
+  border-radius: 20rpx;
+  padding: 24rpx 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  min-height: 120rpx;
+}
+
+.timeSlot:hover {
+  transform: translateY(-4rpx);
+  box-shadow: 0 8rpx 24rpx rgba(0, 115, 244, 0.2);
+  border-color: #0073f4;
+}
+
+.timeSlot:active {
+  transform: translateY(0);
+}
+
+/* 可选状态 */
+.timeSlot:not(.disabledSlot) {
+  background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+  border-color: #0073f4;
+}
+
+.timeSlot:not(.disabledSlot):hover {
+  background: linear-gradient(135deg, #0073f4 0%, #005bb5 100%);
+  color: white;
+}
+
+/* 禁用状态 */
+.disabledSlot {
+  background: #f5f5f5;
+  border-color: #ddd;
+  color: #999;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.disabledSlot .slotTime {
+  color: #ccc;
+}
+
+/* 时间文本 */
+.slotTime {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 状态文本 */
+.slotStatus {
+  font-size: 22rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+  font-weight: 500;
+}
+
+.availableStatus {
+  background: rgba(40, 167, 69, 0.1);
+  color: #28a745;
+}
+
+.soldStatus {
+  background: rgba(220, 53, 69, 0.1);
+  color: #dc3545;
+}
+
+.cleaningStatus {
+  background: rgba(255, 193, 7, 0.1);
+  color: #ffc107;
+}
+.nearStatus {
+  background: rgba(255, 193, 7, 0.1);
+  color: #ffc107;
+}
+
+/* 弹窗底部 */
+.popupFooter {
+  padding: 24rpx 40rpx 40rpx 40rpx;
+  border-top: 2rpx solid #f0f2f5;
+  background: #fafbfc;
+}
+
+/* 状态说明 */
+.statusLegend {
+  display: flex;
+  justify-content: center;
+  gap: 32rpx;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.legendDot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+}
+
+.availableDot {
+  background: #28a745;
+}
+
+.soldDot {
+  background: #dc3545;
+}
+
+.cleaningDot {
+  background: #ffc107;
+}
+
+.legendText {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 滚动条样式 */
+.timeGrid::-webkit-scrollbar {
+  width: 8rpx;
+}
+
+.timeGrid::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4rpx;
+}
+
+.timeGrid::-webkit-scrollbar-thumb {
+  background: #0073f4;
+  border-radius: 4rpx;
+}
+
+.timeGrid::-webkit-scrollbar-thumb:hover {
+  background: #005bb5;
+}
+
+/* 动画效果 */
+.timeSlot {
+  animation: fadeInScale 0.4s ease-out;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 响应式设计 */
+@media (max-width: 750rpx) {
+  .timeGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16rpx;
+  }
+  
+  .statusLegend {
+    gap: 24rpx;
+  }
+}

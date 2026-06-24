@@ -1,0 +1,147 @@
+.complaint-container {
+  background: #f8f9fa;
+  min-height: 100vh;
+  padding-bottom: 200rpx;
+}
+
+.page-header {
+  background: #ffffff;
+  padding: 40rpx 32rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 8rpx;
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.form-content {
+  padding: 24rpx 32rpx;
+}
+
+.form-section {
+  background: #ffffff;
+  border-radius: 20rpx;
+  margin-bottom: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.02);
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  padding: 24rpx 32rpx 12rpx;
+  background: #fafafa;
+}
+
+.form-item {
+  padding: 32rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.form-item:last-child {
+  border-bottom: none;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.required {
+  color: #ff4d4f;
+  margin-right: 4rpx;
+}
+
+.form-value {
+  font-size: 28rpx;
+  color: #1a1a1a;
+  font-weight: 500;
+}
+
+.picker-value {
+  font-size: 28rpx;
+  color: #1a1a1a;
+  display: flex;
+  align-items: center;
+}
+
+.picker-value.placeholder {
+  color: #ccc;
+}
+
+.content-textarea {
+  width: 100%;
+  height: 240rpx;
+  font-size: 28rpx;
+  line-height: 1.6;
+  padding: 20rpx 0;
+}
+
+.word-count {
+  font-size: 24rpx;
+  color: #ccc;
+  text-align: right;
+  padding: 0 32rpx 24rpx;
+}
+
+.no-border {
+  border: none !important;
+  display: block !important;
+}
+
+.upload-container {
+  padding: 24rpx 32rpx;
+}
+
+.risk-tip {
+  margin-top: 40rpx;
+  display: flex;
+  padding: 0 10rpx;
+}
+
+.risk-tip text {
+  font-size: 24rpx;
+  color: #999;
+  margin-left: 10rpx;
+  line-height: 1.4;
+}
+
+.form-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  padding: 32rpx;
+  padding-bottom: calc(32rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.btn-submit {
+  background: linear-gradient(135deg, #0073f4 0%, #4da6ff 100%);
+  color: #ffffff;
+  height: 96rpx;
+  border-radius: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.btn-submit.disabled {
+  background: #e9ecef;
+  color: #adb5bd;
+}

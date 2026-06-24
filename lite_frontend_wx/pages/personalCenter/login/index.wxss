@@ -1,0 +1,300 @@
+/**
+ * Login Page - Modern Liquid Glass Design System
+ * 采用深色/浅色混合的极简玻璃拟态
+ */
+
+ .login-container {
+  min-height: 100vh;
+  background: #F8FAFC;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 1. 全局流体光斑背景 */
+.bg-atmosphere {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80rpx);
+  opacity: 0.15;
+  animation: blob-float 20s infinite alternate;
+}
+
+.blob-1 {
+  width: 500rpx;
+  height: 500rpx;
+  background: rgba(10, 132, 255, 0.4);
+  top: -100rpx;
+  left: -100rpx;
+}
+
+.blob-2 {
+  width: 450rpx;
+  height: 450rpx;
+  background: rgba(52, 168, 83, 0.2);
+  top: 30%;
+  right: -150rpx;
+  animation-delay: -4s;
+}
+
+.blob-3 {
+  width: 300rpx;
+  height: 300rpx;
+  background: rgba(251, 188, 5, 0.1);
+  bottom: 0;
+  right: 10%;
+  animation-delay: -8s;
+}
+
+@keyframes blob-float {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(60rpx, 40rpx) scale(1.1); }
+}
+
+/* 2. 主体布局 - 居中卡片 */
+.form-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  padding: 0 40rpx;
+}
+
+.glass-login-card {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 2rpx solid rgba(255, 255, 255, 1);
+  border-radius: 60rpx;
+  padding: 80rpx 48rpx;
+  box-shadow: 0 40rpx 100rpx rgba(10, 132, 255, 0.08);
+}
+
+/* 3. 品牌区域 */
+.brand-section {
+  text-align: center;
+  margin-bottom: 80rpx;
+}
+
+.brand-brand {
+  font-size: 24rpx;
+  font-weight: 800;
+  color: #0A84FF;
+  letter-spacing: 12rpx;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.title-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.login-title {
+  font-size: 52rpx;
+  font-weight: 700;
+  color: #1E293B;
+}
+
+.login-dot {
+  width: 12rpx;
+  height: 12rpx;
+  background: #34A853;
+  border-radius: 50%;
+  box-shadow: 0 0 12rpx rgba(52, 168, 83, 0.5);
+}
+
+.login-subtitle {
+  font-size: 26rpx;
+  color: #94A3B8;
+  font-weight: 400;
+}
+
+/* 4. 输入框样式 */
+.form-main {
+  margin-bottom: 60rpx;
+}
+
+.input-cell {
+  margin-bottom: 40rpx;
+}
+
+.label {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #64748B;
+  margin-bottom: 16rpx;
+  padding-left: 8rpx;
+}
+
+.input-bar {
+  display: flex;
+  align-items: center;
+  background: rgba(244, 247, 251, 0.7);
+  border-radius: 28rpx;
+  height: 108rpx;
+  padding: 0 32rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.3s ease;
+}
+
+.input-bar:focus-within {
+  background: #FFFFFF;
+  border-color: rgba(10, 132, 255, 0.4);
+  box-shadow: 0 12rpx 30rpx rgba(10, 132, 255, 0.05);
+}
+
+.icon-slot {
+  font-size: 36rpx;
+  margin-right: 20rpx;
+  opacity: 0.6;
+}
+
+.real-input {
+  flex: 1;
+  height: 100%;
+  font-size: 32rpx;
+  color: #1E293B;
+  font-weight: 500;
+}
+
+.ph-style {
+  color: #CBD5E1;
+  font-weight: 400;
+}
+
+.sms-trigger {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #0A84FF;
+  padding: 10rpx 0 10rpx 30rpx;
+  border-left: 2rpx solid #E2E8F0;
+  min-width: 80rpx;
+  text-align: center;
+}
+
+.sms-trigger.active {
+  color: #94A3B8;
+  pointer-events: none;
+}
+
+/* 5. 登录按钮 */
+.action-wrap {
+  margin-bottom: 48rpx;
+}
+
+.prime-btn {
+  background: linear-gradient(135deg, #00C6FF 0%, #0A84FF 100%);
+  height: 108rpx;
+  border-radius: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20rpx 48rpx rgba(10, 132, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.prime-btn:active {
+  transform: scale(0.975);
+  box-shadow: 0 10rpx 24rpx rgba(10, 132, 255, 0.25);
+}
+
+.btn-text {
+  color: #FFFFFF;
+  font-size: 34rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+  position: relative;
+  z-index: 2;
+}
+
+.btn-glow {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  animation: btn-shine 3s infinite;
+}
+
+@keyframes btn-shine {
+  from { left: -100%; }
+  to { left: 100%; }
+}
+
+/* 6. 合规勾选框与提示 */
+.privacy-tip {
+  margin-top: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #64748B;
+  gap: 8rpx;
+}
+
+.glass-cb {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  border: 2rpx solid rgba(148, 163, 184, 0.4);
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+}
+
+.glass-cb.checked {
+  background: #0A84FF;
+  border-color: #0A84FF;
+  box-shadow: 0 0 12rpx rgba(10, 132, 255, 0.4);
+  transform: scale(1.1);
+}
+
+.agree-label {
+  color: #64748B;
+}
+
+.and-label {
+  color: #94A3B8;
+  margin: 0 4rpx;
+}
+
+.link {
+  color: #0A84FF;
+  font-weight: 500;
+}
+
+/* 7. 页脚 */
+.bottom-ver {
+  position: absolute;
+  bottom: 80rpx;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 20rpx;
+  color: #94A3B8;
+  letter-spacing: 2rpx;
+  opacity: 0.6;
+}

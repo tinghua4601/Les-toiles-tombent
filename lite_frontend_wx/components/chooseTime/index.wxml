@@ -1,0 +1,38 @@
+<view class="timePickerContainer">
+  <view class="timeDisplay" bindtap="handleClick" data-name="openTimePopup">
+    <view class="timeValue">{{ chooseTime }}</view>
+    <view class="timeIcon">⏰</view>
+  </view>
+</view>
+<van-popup show="{{ popupShow }}" duration="500" position="bottom" bind:close="onClose" round overlay-style="background: rgba(0, 0, 0, 0.6)">
+  <view class="popupContainer">
+    <view class="popupHeader">
+      <view class="popupTitle">选择开始时间</view>
+      <view class="popupSubtitle">请选择您的预订开始时间</view>
+    </view>
+    <view class="timeGrid">
+      <view wx:for="{{popupData}}" class="timeSlot {{popupDataStatus[item] != 0 ? 'disabledSlot' : ''}} {{chooseTime === item ? 'selectedSlot' : ''}}" bindtap="handleClick" data-name="chooseTime" data-item="{{item}}" data-status="{{popupDataStatus[item]}}">
+        <view class="slotTime">{{item}}</view>
+        <view class="slotStatus {{popupDataStatus[item] == 1 ? 'soldStatus' : popupDataStatus[item] == 2 ? 'cleaningStatus' : popupDataStatus[item] == 3 ? 'nearStatus' : 'availableStatus'}}">
+          {{popupDataStatus[item] == 1 ? '已售' : popupDataStatus[item] == 2 ? '保洁' : popupDataStatus[item] == 3 ? '临近' : '可选'}}
+        </view>
+      </view>
+    </view>
+    <view class="popupFooter">
+      <view class="statusLegend">
+        <view class="legendItem">
+          <view class="legendDot availableDot"></view>
+          <view class="legendText">可选</view>
+        </view>
+        <view class="legendItem">
+          <view class="legendDot soldDot"></view>
+          <view class="legendText">已售</view>
+        </view>
+        <view class="legendItem">
+          <view class="legendDot cleaningDot"></view>
+          <view class="legendText">保洁中</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</van-popup>

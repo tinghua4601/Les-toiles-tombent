@@ -1,0 +1,57 @@
+<navbar title="" background="transparent" color="#ffffff" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+<view class="container">
+  <!-- 轮播图 -->
+  <view class="swiperSection" wx:if="{{currentData.images && currentData.images.length > 0}}">
+    <swiper class="roomSwiper" indicator-dots="{{true}}" autoplay="{{true}}" interval="{{3000}}" duration="{{500}}" circular="{{true}}">
+      <swiper-item wx:for="{{currentData.images}}" wx:key="index">
+        <image class="swiperImage" src="{{item.url}}" mode="aspectFill" />
+      </swiper-item>
+    </swiper>
+    <view class="imageCount">{{currentData.images.length}}张图片</view>
+  </view>
+  <!-- 日期选择 -->
+  <view class="dateSection">
+    <view class="sectionTitle">选择日期</view>
+    <view class="dateList">
+      <view class="dateItem {{ chooseDate.date == item.date && 'active'}}" wx:for="{{dateList}}" data-item="{{item}}" data-index="{{index}}" bindtap="handleClick" data-name="选择日期">
+        <view class="date">{{item.date}}</view>
+        <view class="day">{{index == 0 ? '今天' : '周' + item.week}}</view>
+      </view>
+    </view>
+  </view>
+  <!-- 时间选择 -->
+  <view class="timeSection">
+    <view class="sectionTitle">选择时间</view>
+    <view class="timeBox">
+      <view class="timeItem">
+        <text class="timeLabel">开始</text>
+        <chooseTime id="child" model:choose-time="{{currentTime}}" cleanerStartTime="{{cleanerStartTime}}" cleanerEndTime="{{cleanerEndTime}}" chooseDate="{{chooseDate}}" selectedTimeSlots="{{selectedTimeSlots}}" model:max-step="{{maxStep}}"></chooseTime>
+      </view>
+      <view class="timeTo"  wx:if="{{currentTime}}">至</view>
+      <view class="timeItem"  wx:if="{{currentTime}}">
+        <text class="timeLabel">结束</text>
+        <view class="endTime">{{ endTime }}</view>
+      </view>
+    </view>
+  </view>
+  <!-- 时间段显示 -->
+  <view class="slotSection">
+    <timeSlot chooseDate="{{chooseDate}}" selectedTimeSlots="{{selectedTimeSlots}}"></timeSlot>
+  </view>
+  <!-- 时长控制 -->
+  <view class="durationSection" wx:if="{{currentTime}}">
+    <view class="durationInfo">
+      <text class="duration">{{ totalTime.hours }}小时{{ totalTime.minutes }}分钟</text>
+    </view>
+    <van-stepper max="{{maxStep || 47}}" value="{{ stepper }}" bind:change="onChange" />
+  </view>
+  <!-- 提示信息 -->
+  <view class="tipsSection">
+    <view class="tipItem">
+      <text class="tipIcon">ℹ️</text>
+      <text class="tipText">本场馆采用固定时段计费，迟到不补时，请您准时使用。</text>
+    </view>
+  </view>
+  <!-- 确认按钮 -->
+  <view class="submitBtn {{ !startTime ? 'disabled' : '' }}" bindtap="handleSubmit">{{isOwner ? '商家自用 (免费)' : '确定预订'}}</view>
+</view>

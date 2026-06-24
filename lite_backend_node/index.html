@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自动化生活小站 - 个人技术分享与笔记</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #3b82f6;
+            --text-color: #1f2937;
+            --bg-color: #f8fafc;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        body {
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            margin: -3rem auto 2rem;
+            padding: 0 1rem;
+        }
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 2rem;
+        }
+        h1 { margin: 0; font-size: 2.5rem; letter-spacing: -0.025em; }
+        h2 { color: var(--primary-color); border-bottom: 2px solid #f1f5f9; padding-bottom: 0.5rem; margin-top: 0; }
+        
+        .post-list { list-style: none; padding: 0; }
+        .post-item {
+            padding: 1.5rem;
+            border-bottom: 1px solid #f1f5f9;
+            transition: all 0.2s;
+            cursor: pointer;
+            border-radius: 0.5rem;
+        }
+        .post-item:hover {
+            background-color: #f0f7ff;
+            transform: translateX(5px);
+        }
+        .post-item:last-child { border-bottom: none; }
+        .post-title {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 1.15rem;
+            margin-bottom: 0.4rem;
+        }
+        .post-meta { font-size: 0.875rem; color: #64748b; display: flex; gap: 1rem; }
+        
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-card {
+            background: white;
+            width: 90%;
+            max-width: 650px;
+            max-height: 85vh;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: translateY(0);
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: #f1f5f9;
+            border: none;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #64748b;
+            transition: background 0.2s;
+        }
+        .close-btn:hover { background: #e2e8f0; color: #1e293b; }
+        .modal-title { font-size: 1.75rem; color: #1e293b; margin-bottom: 1rem; line-height: 1.3; }
+        .modal-body { color: #475569; font-size: 1.05rem; line-height: 1.8; }
+        .modal-body code { background: #f1f5f9; padding: 0.2rem 0.4rem; border-radius: 0.3rem; font-family: monospace; }
+
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #94a3b8;
+            font-size: 0.875rem;
+        }
+        .icp-link {
+            color: #94a3b8;
+            text-decoration: none;
+            margin-top: 1rem;
+            display: inline-block;
+            transition: color 0.2s;
+        }
+        .icp-link:hover { color: var(--primary-color); }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>自动化生活小站</h1>
+        <p>探索物联网与自动化技术的个人笔记空间</p>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>关于本站</h2>
+            <p>欢迎来到我的个人小站。这里主要记录我在智能硬件开发、物联网协议以及自动化控制系统方面的学习笔记和实践心得。</p>
+            <p>通过这里的文字，我希望能够连接更多的开发者，共同探索智能生活的无限可能。</p>
+        </div>
+
+        <div class="card">
+            <h2>最新笔记</h2>
+            <ul class="post-list" id="postList">
+                <li class="post-item" data-id="1">
+                    <div class="post-title">基于 ESP32 的智能空间控制中心实战</div>
+                    <div class="post-meta">
+                        <span>2026-05-10</span>
+                        <span># 硬件开发</span>
+                    </div>
+                </li>
+                <li class="post-item" data-id="2">
+                    <div class="post-title">MQTT 协议在无人值守环境中的稳定性优化</div>
+                    <div class="post-meta">
+                        <span>2026-05-05</span>
+                        <span># 物联网</span>
+                    </div>
+                </li>
+                <li class="post-item" data-id="3">
+                    <div class="post-title">个人实验室的自动化环境监测方案搭建</div>
+                    <div class="post-meta">
+                        <span>2026-04-28</span>
+                        <span># 自动化</span>
+                    </div>
+                </li>
+                <li class="post-item" data-id="4">
+                    <div class="post-title">Node.js 与 Koa2 构建高效 API 服务的经验分享</div>
+                    <div class="post-meta">
+                        <span>2026-04-20</span>
+                        <span># 后端技术</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-card">
+            <button class="close-btn" id="closeBtn">&times;</button>
+            <h3 class="modal-title" id="modalTitle">文章标题</h3>
+            <div class="modal-body" id="modalBody">
+                文章内容加载中...
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 自动化生活小站. 保留所有权利.</p>
+        <a href="https://beian.miit.gov.cn/" target="_blank" class="icp-link">
+            工信部备案管理系统
+        </a>
+    </footer>
+
+    <script>
+        const posts = {
+            1: {
+                title: "基于 ESP32 的智能空间控制中心实战",
+                content: `<p>在本篇笔记中，我详细记录了如何利用 ESP32 模块构建一个核心控制中心。通过内置的 Wi-Fi 和蓝牙功能，我们实现了对周围传感器的实时数据采集。</p>
+                          <p>核心代码主要涉及 <code>PubSubClient</code> 库的使用，以及如何处理断线重连逻辑，确保控制中心在复杂环境下的高可用性。</p>`
+            },
+            2: {
+                title: "MQTT 协议在无人值守环境中的稳定性优化",
+                content: `<p>无人值守环境对系统的鲁棒性要求极高。通过对 MQTT 协议中 <code>QoS</code> 等级的深入调优，我成功降低了指令丢失率。</p>
+                          <p>此外，本章还探讨了 KeepAlive 心跳机制的配置，以及如何利用“遗嘱消息”（Will Message）来实现设备掉线的实时预警。</p>`
+            },
+            3: {
+                title: "个人实验室的自动化环境监测方案搭建",
+                content: `<p>利用 DHT22 传感器和光敏电阻，我为自己的工作室搭建了一套自动化环境监测系统。当室内光线低于阈值或温度过高时，系统会自动通过 Webhook 发送提醒。</p>
+                          <p>前端展示部分采用了轻量级的可视化方案，通过移动端即可实时查看实验室状态。</p>`
+            },
+            4: {
+                title: "Node.js 与 Koa2 构建高效 API 服务的经验分享",
+                content: `<p>在后端开发中，我选择了 Koa2 框架。它的中间件机制非常适合处理鉴权、日志记录等业务逻辑。</p>
+                          <p>本笔记分享了如何结合 Mongoose 进行数据库建模，以及如何构建 RESTful 风格的接口，为移动端应用提供稳定的数据支撑。</p>`
+            }
+        };
+
+        const postList = document.getElementById('postList');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+        const closeBtn = document.getElementById('closeBtn');
+
+        postList.addEventListener('click', (e) => {
+            const item = e.target.closest('.post-item');
+            if (item) {
+                const id = item.getAttribute('data-id');
+                const post = posts[id];
+                if (post) {
+                    modalTitle.innerText = post.title;
+                    modalBody.innerHTML = post.content;
+                    modalOverlay.classList.add('active');
+                    document.body.style.overflow = 'hidden'; // Prevent scrolling
+                }
+            }
+        });
+
+        const closeModal = () => {
+            modalOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        };
+
+        closeBtn.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+    </script>
+</body>
+</html>

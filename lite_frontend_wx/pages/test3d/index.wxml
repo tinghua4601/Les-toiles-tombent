@@ -1,0 +1,12 @@
+<model3d-viewer
+  id="main-frame"
+  class="viewer"
+  width="{{renderWidth}}"
+  height="{{renderHeight}}"
+  modelUrl="https://test-1329333904.cos.ap-beijing.myqcloud.com/object_0.glb"
+  enableZoom="{{true}}"
+  enableRotate="{{true}}"
+  enablePan="{{false}}"
+  scale="{{1.8}}"
+  rotateSpeed="{{10.0}}"
+/>

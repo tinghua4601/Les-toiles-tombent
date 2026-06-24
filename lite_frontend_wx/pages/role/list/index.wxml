@@ -1,0 +1,61 @@
+<navbar title="" background="transparent" theme="light" color="#333333" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+
+<view class="role-list-container">
+  <view class="page-header" style="padding-top: {{navHeight + 12}}px;">
+    <view class="header-main">
+      <view class="title">角色管理</view>
+      <view class="subtitle">自定义角色，灵活配置员工权限</view>
+    </view>
+  </view>
+
+  <!-- 角色列表 -->
+  <view class="role-cards animate-slide-up" wx:if="{{roles.length > 0}}">
+    <view class="role-card" wx:for="{{roles}}" wx:key="id" style="animation-delay: {{index * 0.1}}s">
+      <view class="role-card-header">
+        <view class="role-identity-badge" style="background: {{item.color}}15; color: {{item.color}}; border: 1rpx solid {{item.color}}30;">
+          <view class="role-dot" style="background: {{item.color}}"></view>
+          <text>{{item.name}}</text>
+        </view>
+        <view class="role-perm-summary">
+          <text class="perm-count">{{item.permissions.length || 0}}</text>
+          <text class="perm-unit">项权限</text>
+        </view>
+      </view>
+
+      <view class="role-perms-grid">
+        <block wx:if="{{item.permissions && item.permissions.length > 0}}">
+          <text class="perm-pill" wx:for="{{item.permissions}}" wx:for-item="perm" wx:key="*this">{{perm}}</text>
+        </block>
+        <text class="perm-empty" wx:else>暂未配置权限</text>
+      </view>
+
+      <view class="role-card-footer" wx:if="{{authFlags.canEdit || authFlags.canDelete}}">
+        <view class="footer-action edit" wx:if="{{authFlags.canEdit}}" bindtap="onEditRole" data-role="{{item}}">
+          <van-icon name="edit" /> <text>编辑角色</text>
+        </view>
+        <view class="footer-action delete" wx:if="{{authFlags.canDelete}}" bindtap="onDeleteRole" data-role="{{item}}">
+          <van-icon name="delete-o" /> <text>删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state animate-slide-up" wx:if="{{!loading && roles.length === 0}}">
+    <image class="empty-img" mode="aspectFit" src="/assests/images/empty.png" />
+    <view class="empty-text">暂无自定义角色</view>
+    <view class="empty-hint">您可以为不同的岗位创建专属的角色权限</view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-sticky-bar animate-slide-up" wx:if="{{authFlags.canCreate}}">
+    <view class="button-group">
+      <view class="secondary-btn main-action-btn" bindtap="onAddRole">
+        <van-icon name="plus" /> <text>新建角色</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="safe-bottom-holder"></view>
+</view>
+

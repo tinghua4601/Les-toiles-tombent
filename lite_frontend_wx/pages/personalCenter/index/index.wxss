@@ -1,0 +1,422 @@
+/* 1. Page Base */
+.page-container {
+  min-height: 100vh;
+  background: #F4F7FB;
+  position: relative;
+  overflow-x: hidden;
+  padding-bottom: 80rpx;
+}
+
+/* 2. Atmosphere Liquid Background */
+.bg-atmosphere {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60vh;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100rpx);
+  opacity: 0.5;
+  animation: blob-float 20s infinite alternate cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+
+.blob-1 {
+  width: 500rpx;
+  height: 500rpx;
+  background: rgba(10, 132, 255, 0.2);
+  top: -100rpx;
+  right: -100rpx;
+  animation-duration: 15s;
+}
+
+.blob-2 {
+  width: 400rpx;
+  height: 400rpx;
+  background: rgba(52, 168, 83, 0.15);
+  top: 100rpx;
+  left: -100rpx;
+  animation-delay: -5s;
+}
+
+.blob-3 {
+  width: 350rpx;
+  height: 350rpx;
+  background: rgba(251, 188, 5, 0.1);
+  top: 350rpx;
+  right: 150rpx;
+  animation-delay: -10s;
+}
+
+@keyframes blob-float {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(40rpx, 60rpx) scale(1.1); }
+}
+
+/* 3. Content Wrapper */
+.content-wrapper {
+  position: relative;
+  z-index: 1;
+  padding: 0 40rpx;
+}
+
+/* 4. Profile Glass Card */
+.profile-glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 2rpx solid rgba(255, 255, 255, 1);
+  border-radius: 48rpx;
+  padding: 50rpx 40rpx;
+  box-shadow: 0 24rpx 60rpx rgba(10, 132, 255, 0.06);
+  margin-bottom: 40rpx;
+}
+
+.profile-main {
+  display: flex;
+  align-items: center;
+  margin-bottom: 50rpx;
+}
+
+.avatar-wrap {
+  position: relative;
+  margin-right: 32rpx;
+}
+
+.avatar-trigger {
+  width: 140rpx;
+  height: 140rpx;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border-radius: 50%;
+  position: relative;
+}
+
+.avatar-img {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  border: 4rpx solid #FFF;
+  box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.edit-badge {
+  position: absolute;
+  bottom: 4rpx;
+  right: 4rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background: #0A84FF;
+  border-radius: 50%;
+  border: 4rpx solid #FFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-meta {
+  flex: 1;
+}
+
+.name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.user-nickname {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #1E293B;
+}
+
+.identity-group {
+  display: flex;
+  gap: 8rpx;
+}
+
+.id-badge {
+  padding: 6rpx 16rpx;
+  border-radius: 40rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.tag-personal { background: rgba(148, 163, 184, 0.15); color: #64748B; }
+.tag-merchant { background: rgba(52, 168, 83, 0.1); color: #16A34A; }
+.tag-cleaner { background: rgba(10, 132, 255, 0.1); color: #0A84FF; }
+.tag-employee { background: rgba(251, 188, 5, 0.1); color: #D97706; }
+.tag-admin { background: rgba(239, 68, 68, 0.1); color: #DC2626; }
+.tag-dynamic { border: none; }
+
+.no-row {
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+  color: #94A3B8;
+}
+
+.no-val {
+  margin-left: 8rpx;
+  font-family: monospace;
+}
+
+/* Stats Grid */
+.stats-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding-top: 40rpx;
+  border-top: 2rpx solid rgba(226, 232, 240, 0.5);
+}
+
+.stat-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #0A84FF;
+  margin-bottom: 4rpx;
+}
+
+.stat-desc {
+  font-size: 24rpx;
+  color: #94A3B8;
+}
+
+.stat-line {
+  width: 2rpx;
+  height: 50rpx;
+  background: #E2E8F0;
+  opacity: 0.6;
+}
+
+/* 5. Service Section */
+.service-section {
+  margin-bottom: 40rpx;
+}
+
+.mb-extra {
+  margin-bottom: 60rpx;
+}
+
+.section-headline {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 30rpx;
+  padding-left: 10rpx;
+}
+
+.title-main {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1E293B;
+  margin-right: 12rpx;
+}
+
+.title-sub {
+  font-size: 20rpx;
+  font-weight: 500;
+  color: #CBD5E1;
+  text-transform: uppercase;
+  letter-spacing: 2rpx;
+}
+
+/* 5. Service Grid (Smart Services) */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24rpx;
+}
+
+.grid-item {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 40rpx;
+  padding: 32rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 12rpx 32rpx rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.grid-item:active {
+  transform: scale(0.96);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.grid-icon-wrap {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 16rpx rgba(0, 0, 0, 0.08);
+}
+
+.grid-img {
+  width: 40rpx;
+  height: 40rpx;
+  filter: brightness(0) invert(1);
+}
+
+.grid-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.grid-title-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.grid-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1E293B;
+}
+
+.grid-status-dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: #10B981;
+  margin-left: 10rpx;
+  box-shadow: 0 0 8rpx rgba(16, 185, 129, 0.4);
+}
+
+.grid-desc {
+  font-size: 20rpx;
+  color: #94A3B8;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.grid-tag {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  background: rgba(16, 185, 129, 0.1);
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+}
+
+.tag-text {
+  font-size: 16rpx;
+  font-weight: 700;
+  color: #10B981;
+}
+
+/* 6. Compact List (Other Services) */
+.compact-list {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  border-radius: 32rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.4);
+  padding: 10rpx 0;
+}
+
+.compact-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+  position: relative;
+}
+
+.compact-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 32rpx;
+  right: 32rpx;
+  height: 1rpx;
+  background: rgba(226, 232, 240, 0.4);
+}
+
+.compact-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.compact-title {
+  font-size: 26rpx;
+  color: #475569;
+  font-weight: 500;
+}
+
+.compact-item:active {
+  background: rgba(241, 245, 249, 0.5);
+}
+
+/* Legacy styles removed */
+
+/* 6. Safety Area */
+.safety-area {
+  margin-top: 40rpx;
+}
+
+.logout-plate {
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 32rpx;
+  padding: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  border: 2rpx solid rgba(226, 232, 240, 0.5);
+}
+
+.logout-plate:active {
+  background: rgba(255, 107, 107, 0.05);
+  border-color: rgba(255, 107, 107, 0.2);
+}
+
+.plate-text {
+  font-size: 26rpx;
+  color: #94A3B8;
+  font-weight: 500;
+}
+
+/* 7. Footer */
+.footer-sign {
+  margin-top: 60rpx;
+  text-align: center;
+}
+
+.version-tag {
+  font-size: 20rpx;
+  color: #CBD5E1;
+  letter-spacing: 4rpx;
+  font-family: monospace;
+}
+
+button::after {
+  border: none;
+}

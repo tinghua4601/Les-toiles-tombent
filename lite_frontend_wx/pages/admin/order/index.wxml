@@ -1,0 +1,125 @@
+<wxs module="utils">
+module.exports.getStatusLabel = function(status) {
+  var map = {
+    '-1': '待支付',
+    '0': '待开始',
+    '1': '进行中',
+    '2': '已提前结束',
+    '3': '已结束',
+    '4': '已取消',
+    '5': '超时未到'
+  }
+  return map[status + ''] || '未知状态'
+}
+module.exports.getStatusClass = function(status) {
+  if (status == -1) return 'tag-warn'
+  if (status == 0) return 'tag-warn'
+  if (status == 1) return 'tag-success'
+  if (status == 3) return 'tag-success'
+  return 'tag-gray'
+}
+</wxs>
+
+<navbar title="" background="#fff" theme="light" color="#000" back="{{true}}" bind:navHeight="onNavHeight"></navbar>
+
+<view class="page-container">
+  <!-- 顶部状态概览 (Hero Header) -->
+  <view class="hero-header-wrap" style="padding-top: {{navHeight + 10}}px;">
+    <view class="hero-card animate-slide-up">
+      <view class="hero-bg-shape"></view>
+      <view class="hero-label">PLATFORM MONITOR</view>
+      <view class="hero-title">平台订单</view>
+      <view class="hero-stats">
+        <view class="stat-item">
+          <text class="stat-value">{{orderTotal}}</text>
+          <text class="stat-label">累计订单</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-value">{{loading ? '...' : orderList.length}}</text>
+          <text class="stat-label">当前加载</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索与筛选区域 (Sticky) -->
+  <view class="sticky-filter-bar animate-slide-up" style="animation-delay: 0.1s; top: {{navHeight}}px;">
+    <view class="search-box">
+      <van-search
+        value="{{ keyword }}"
+        placeholder="搜索订单号/店铺"
+        use-action-slot
+        bind:change="onSearchChange"
+        bind:search="onSearch"
+        background="transparent"
+      >
+        <view slot="action" bindtap="onSearch" class="search-btn">搜索</view>
+      </van-search>
+    </view>
+    
+    <view class="tabs-box">
+      <van-tabs active="{{ status }}" bind:change="onTabChange" border="{{false}}" color="#0073f4" title-active-color="#0073f4" line-width="20px" line-height="3px">
+        <van-tab title="全部" name="all" />
+        <van-tab title="进行中" name="1" />
+        <van-tab title="待支付" name="-1" />
+        <van-tab title="已完成" name="3" />
+        <van-tab title="已取消" name="4" />
+      </van-tabs>
+    </view>
+  </view>
+
+  <view class="content-scroll">
+    <view class="list-wrapper">
+      <view wx:if="{{orderList.length === 0}}" class="empty-state">
+        <van-icon name="orders-o" size="48px" color="#cbd5e1" />
+        <view class="empty-text">暂无相关订单记录</view>
+      </view>
+      
+      <view class="modern-card animate-slide-up" wx:for="{{orderList}}" wx:key="id" style="animation-delay: {{index * 0.05}}s">
+        <view class="card-top">
+          <view class="order-badge">ID</view>
+          <text class="order-no">{{item.orderNo || item.id}}</text>
+          <view class="status-tag {{utils.getStatusClass(item.orderStatus)}}">
+            {{utils.getStatusLabel(item.orderStatus)}}
+          </view>
+        </view>
+        
+        <view class="card-mid">
+          <view class="info-group">
+            <view class="info-item">
+              <view class="icon-circle"><van-icon name="shop-o" /></view>
+              <view class="info-content">
+                <text class="label">下单店铺</text>
+                <text class="value highlight">{{item.shopName || '未知店铺'}}</text>
+              </view>
+            </view>
+            <view class="info-item">
+              <view class="icon-circle"><van-icon name="clock-o" /></view>
+              <view class="info-content">
+                <text class="label">交易时间</text>
+                <text class="value">{{item._createdAt}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="card-bottom">
+          <view class="price-box">
+            <text class="price-label">订单金额</text>
+            <view class="price-main">
+              <text class="currency">¥</text>
+              <text class="amount">{{item.amount || item.payableAmount || '0.00'}}</text>
+            </view>
+          </view>
+          <view class="action-arrow">
+            <van-icon name="arrow" color="#cbd5e1" />
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 底部占位 -->
+    <view class="safe-bottom-holder"></view>
+  </view>
+</view>
